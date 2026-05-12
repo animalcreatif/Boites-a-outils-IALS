@@ -1,0 +1,963 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>IALS — Répertoire des exercices 2026</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap');
+  *{box-sizing:border-box;margin:0;padding:0}
+  ::selection{background:#D4A0A7;color:#fff}
+  body{font-family:'Inter','Helvetica Neue','Segoe UI',sans-serif;background:#FAF8F7;color:#1a1a1a;-webkit-font-smoothing:antialiased}
+  /* PASSWORD GATE */
+  .gate{position:fixed;top:0;left:0;right:0;bottom:0;background:#1a1a1a;z-index:9999;display:flex;align-items:center;justify-content:center;flex-direction:column;padding:24px}
+  .gate.hidden{display:none}
+  .gate-brand{font-size:11px;letter-spacing:4px;color:#D4A0A7;font-weight:600;text-transform:uppercase;margin-bottom:32px}
+  .gate h2{font-family:'Inter',sans-serif;font-size:clamp(22px,4vw,32px);font-weight:900;color:#fff;margin-bottom:8px;text-align:center}
+  .gate p{color:rgba(255,255,255,0.4);font-size:13px;margin-bottom:28px;text-align:center}
+  .gate-input{width:260px;padding:14px 18px;background:rgba(255,255,255,0.08);border:1px solid rgba(212,160,167,0.3);border-radius:2px;color:#fff;font-size:16px;font-family:'Inter',sans-serif;text-align:center;letter-spacing:3px;outline:none;transition:border-color 0.2s}
+  .gate-input:focus{border-color:#D4A0A7}
+  .gate-input::placeholder{color:rgba(255,255,255,0.2);letter-spacing:1px;font-size:13px}
+  .gate-btn{margin-top:16px;padding:12px 36px;background:#D4A0A7;color:#1a1a1a;border:none;border-radius:2px;font-size:13px;font-weight:700;font-family:'Inter',sans-serif;cursor:pointer;letter-spacing:1px;transition:all 0.2s}
+  .gate-btn:hover{background:#E8C4C8}
+  .gate-error{color:#B56576;font-size:12px;margin-top:12px;height:16px}
+  .gate-footer{position:absolute;bottom:24px;font-size:10px;color:rgba(255,255,255,0.15);letter-spacing:2px}
+  .header{background:#1a1a1a;padding:40px 24px 32px;text-align:center;position:relative;overflow:hidden}
+  .header::before{content:'';position:absolute;top:0;left:0;right:0;bottom:0;background:radial-gradient(ellipse at 30% 50%,rgba(200,169,110,0.15) 0%,transparent 70%);pointer-events:none}
+  .header-sub{font-size:11px;letter-spacing:4px;color:#D4A0A7;margin-bottom:12px;font-weight:600;text-transform:uppercase;position:relative;z-index:1}
+  .header h1{font-family:'Inter',sans-serif;font-size:clamp(24px,5vw,36px);font-weight:900;color:#fff;font-weight:700;letter-spacing:-0.5px;margin-bottom:8px;position:relative;z-index:1}
+  .header-count{color:rgba(255,255,255,0.5);font-size:14px;position:relative;z-index:1}
+  .header-methods{display:flex;justify-content:center;gap:10px;margin-top:16px;position:relative;z-index:1}
+  .btn-method{padding:8px 18px;border:1px solid #D4A0A7;background:transparent;color:#D4A0A7;border-radius:2px;cursor:pointer;font-size:12px;font-weight:600;letter-spacing:1px;font-family:inherit;transition:all 0.2s}
+  .btn-method:hover{background:#D4A0A7;color:#1a1a1a}
+  .container{max-width:820px;margin:0 auto;padding:20px 16px 0}
+  .search-bar{display:flex;gap:8px;margin-bottom:12px}
+  .search-wrap{flex:1;position:relative}
+  .search-wrap input{width:100%;padding:12px 16px 12px 40px;border:1px solid #E8D8D8;border-radius:2px;font-size:14px;background:#fff;outline:none;font-family:inherit;transition:border-color 0.2s}
+  .search-wrap input:focus{border-color:#D4A0A7}
+  .search-wrap input::placeholder{color:#bbb}
+  .search-icon{position:absolute;left:14px;top:50%;transform:translateY(-50%);font-size:16px;color:#bbb;pointer-events:none}
+  .btn-filter{padding:12px 16px;background:#fff;color:#666;border:1px solid #E8D8D8;border-radius:2px;cursor:pointer;font-size:13px;font-weight:500;display:flex;align-items:center;gap:6px;transition:all 0.2s;font-family:inherit}
+  .btn-filter.active{background:#1a1a1a;color:#fff;border-color:#1a1a1a}
+  .filter-badge{background:#D4A0A7;color:#fff;font-size:10px;width:18px;height:18px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-weight:700}
+  .filters-panel{background:#fff;border:1px solid #E8D8D8;border-radius:2px;padding:20px;margin-bottom:16px;animation:fadeIn 0.2s ease}
+  .filter-group{margin-bottom:16px}
+  .filter-label{font-size:10px;text-transform:uppercase;color:#999;letter-spacing:1px;margin-bottom:8px;font-weight:600}
+  .filter-chips{display:flex;gap:6px;flex-wrap:wrap}
+  .chip{padding:6px 14px;font-size:12px;font-weight:500;border:1px solid #ddd;border-radius:2px;cursor:pointer;font-family:inherit;transition:all 0.15s;background:#fff;color:#666}
+  .chip:hover{border-color:#999}
+  .chip.active{background:#1a1a1a;color:#fff;border-color:#1a1a1a}
+  .chip-tool{padding:4px 10px;font-size:11px}
+  .chip-new{border-color:#B56576;color:#B56576}
+  .chip-new.active{background:#B56576;color:#fff;border-color:#B56576}
+  .filter-bottom{display:flex;justify-content:space-between;align-items:center}
+  .btn-clear{background:none;border:none;color:#999;font-size:12px;cursor:pointer;text-decoration:underline;font-family:inherit}
+  .results-count{font-size:12px;color:#999;margin-bottom:16px;padding-left:2px}
+  .group{margin-bottom:28px}
+  .group-header{display:flex;align-items:center;gap:10px;margin-bottom:10px;padding-bottom:6px}
+  .group-icon{font-size:16px}
+  .group-title{margin:0;font-size:14px;font-family:'Inter',sans-serif;color:#1a1a1a;font-weight:900;text-transform:uppercase;letter-spacing:0.3px}
+  .group-count{font-size:11px;color:#999;margin-left:auto}
+  .card{background:#fff;border-left:4px solid #ccc;border-radius:2px;margin-bottom:10px;box-shadow:0 1px 3px rgba(0,0,0,0.06);transition:box-shadow 0.2s;cursor:pointer}
+  .card:hover{box-shadow:0 3px 12px rgba(0,0,0,0.1)}
+  .card-head{padding:16px 20px;display:flex;align-items:flex-start;gap:12px}
+  .card-num{font-size:11px;color:#999;font-family:'Inter',sans-serif;margin-top:3px;min-width:24px}
+  .card-main{flex:1}
+  .card-title-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+  .card-title{margin:0;font-size:15px;font-family:'Inter',sans-serif;color:#1a1a1a;font-weight:600;line-height:1.3}
+  .badge-new{background:#B56576;color:#fff;font-size:9px;font-weight:700;padding:2px 6px;border-radius:2px;letter-spacing:0.5px;text-transform:uppercase}
+  .card-tags{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+  .tag-sub{font-size:10px;padding:2px 8px;border-radius:2px;font-weight:600;letter-spacing:0.3px;color:#fff}
+  .tag-niveau{background:#f5f5f5;color:#666;font-size:10px;padding:2px 8px;border-radius:2px;font-weight:500}
+  .tag-sans-ia{background:#7A8B6F;color:#fff;font-size:10px;padding:2px 8px;border-radius:2px;font-weight:600}
+  .card-chevron{font-size:16px;color:#D4A0A7;transition:transform 0.2s}
+  .card-chevron.open{transform:rotate(180deg)}
+  .card-detail{padding:0 20px 20px 56px;border-top:1px solid #F0E4E4;padding-top:16px;animation:fadeIn 0.2s ease;display:none}
+  .card-detail.open{display:block}
+  .detail-block{margin-bottom:14px}
+  .detail-label{font-size:10px;text-transform:uppercase;color:#999;letter-spacing:1px;margin-bottom:4px;font-weight:600}
+  .detail-text{font-size:14px;color:#333;line-height:1.6;font-family:'Inter',sans-serif}
+  .detail-objectif{font-size:13px;color:#555;line-height:1.5;font-style:italic}
+  .steps-list{list-style:none;padding:0;counter-reset:step}
+  .steps-list li{counter-increment:step;position:relative;padding:8px 0 8px 36px;font-size:13px;color:#333;line-height:1.5;border-bottom:1px solid #F5EAEA}
+  .steps-list li:last-child{border-bottom:none}
+  .steps-list li::before{content:counter(step);position:absolute;left:0;top:8px;width:24px;height:24px;background:#1a1a1a;color:#D4A0A7;border-radius:50%;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center}
+  .tip-box{background:#FFF8F0;border-left:3px solid #D4A0A7;padding:12px 16px;margin-top:10px;border-radius:0 2px 2px 0}
+  .tip-label{font-size:10px;text-transform:uppercase;color:#D4A0A7;letter-spacing:1px;font-weight:700;margin-bottom:4px}
+  .tip-text{font-size:12px;color:#666;line-height:1.5}
+  .detail-meta{display:flex;gap:24px;flex-wrap:wrap}
+  .detail-meta-extra{display:flex;gap:24px;flex-wrap:wrap;margin-top:12px;padding-top:12px;border-top:1px dashed #ECD8D8}
+  .detail-meta-item span{font-size:12px;color:#666}
+  .tool-tag{background:#1a1a1a;color:#fff;font-size:11px;padding:3px 10px;border-radius:2px;font-weight:500;display:inline-block;margin:0 4px 4px 0}
+  .btn-ressource{display:inline-flex;align-items:center;gap:6px;margin-top:10px;padding:6px 14px;background:#F5EAEA;border:1px solid #E8D8D8;border-radius:2px;font-size:11px;color:#666;cursor:pointer;font-family:inherit;text-decoration:none;transition:all 0.2s}
+  .btn-ressource:hover{background:#ECD8D8;color:#333}
+  .empty{text-align:center;padding:60px 20px;color:#999}
+  .empty-icon{font-size:32px;margin-bottom:12px}
+  .btn-reset{margin-top:12px;background:#D4A0A7;color:#fff;border:none;padding:8px 20px;border-radius:2px;cursor:pointer;font-size:13px;font-family:inherit}
+  .footer{text-align:center;padding:40px 0;border-top:1px solid #ECD8D8;margin-top:20px}
+  .footer-brand{font-size:10px;letter-spacing:3px;color:#D4A0A7;font-weight:600}
+  .footer-sub{font-size:11px;color:#bbb;margin-top:4px}
+  /* GLOSSARY */
+  .glossary-search{width:100%;padding:10px 14px;border:1px solid #E8D8D8;border-radius:2px;font-size:13px;outline:none;font-family:inherit;margin-bottom:16px;transition:border-color 0.2s}
+  .glossary-search:focus{border-color:#D4A0A7}
+  .glossary-section{margin-bottom:20px}
+  .glossary-section-title{font-family:'Inter',sans-serif;font-size:15px;font-weight:900;text-transform:uppercase;color:#1a1a1a;padding-bottom:6px;border-bottom:2px solid #D4A0A7;margin-bottom:10px}
+  .glossary-term{padding:10px 0;border-bottom:1px solid #F0E4E4}
+  .glossary-term:last-child{border-bottom:none}
+  .glossary-term-name{font-size:13px;font-weight:700;color:#1a1a1a;margin-bottom:2px}
+  .glossary-term-def{font-size:12px;color:#555;line-height:1.5}
+  .glossary-term-ex{font-size:11px;color:#D4A0A7;margin-top:2px;font-style:italic}
+  .glossary-empty{text-align:center;color:#999;padding:20px;font-size:13px}
+  /* MODAL */
+  .modal-overlay{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.7);z-index:1000;display:none;align-items:center;justify-content:center;padding:20px}
+  .modal-overlay.open{display:flex}
+  .modal{background:#fff;max-width:560px;width:100%;border-radius:2px;overflow:hidden;animation:fadeIn 0.2s ease;max-height:90vh;overflow-y:auto}
+  .modal-header{background:#1a1a1a;padding:24px 28px;position:relative}
+  .modal-title{font-family:'Inter',sans-serif;font-size:22px;font-weight:900;color:#fff;font-weight:700}
+  .modal-subtitle{font-size:12px;color:#D4A0A7;margin-top:4px;letter-spacing:0.5px}
+  .modal-close{position:absolute;top:16px;right:20px;background:none;border:none;color:#999;font-size:24px;cursor:pointer;line-height:1}
+  .modal-close:hover{color:#fff}
+  .modal-body{padding:24px 28px}
+  .method-item{display:flex;align-items:flex-start;gap:14px;padding:14px 0;border-bottom:1px solid #F0E4E4}
+  .method-item:last-child{border-bottom:none}
+  .method-letter{width:36px;height:36px;background:#1a1a1a;color:#D4A0A7;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:700;font-family:'Inter',sans-serif;flex-shrink:0}
+  .method-word{font-size:14px;font-weight:600;color:#1a1a1a;margin-bottom:2px}
+  .method-desc{font-size:13px;color:#666;line-height:1.4}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:translateY(0)}}
+  @media(max-width:600px){.card-head{padding:12px 14px;gap:8px}.card-detail{padding-left:36px}.container{padding:16px 10px 0}.modal{margin:10px}}
+</style>
+</head>
+<body>
+
+<!-- PASSWORD GATE -->
+<div class="gate" id="gate">
+  <div class="gate-brand">IALS FORMATIONS</div>
+  <h2>Répertoire des exercices</h2>
+  <p>Accès réservé aux stagiaires</p>
+  <input type="password" class="gate-input" id="gateInput" placeholder="Code d'accès" autocomplete="off" autofocus>
+  <button class="gate-btn" onclick="checkAccess()">ENTRER</button>
+  <div class="gate-error" id="gateError"></div>
+  <div class="gate-footer">IALS · Intelligence Artificielle La Suite</div>
+</div>
+
+<!-- MAIN CONTENT (hidden until password) -->
+<div id="appContent" style="display:none">
+
+<!-- MODALS -->
+<div class="modal-overlay" id="modalRockstar" onclick="if(event.target===this)closeModals()">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">R.O.C.K.S.T.A.R.</div>
+      <div class="modal-subtitle">Structurer un brief pour l'IA textuelle</div>
+      <button class="modal-close" onclick="closeModals()">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="method-item"><div class="method-letter">R</div><div><div class="method-word">Rôle</div><div class="method-desc">Définis le rôle de l'IA. « Tu es un directeur artistique spécialisé en packaging food. »</div></div></div>
+      <div class="method-item"><div class="method-letter">O</div><div><div class="method-word">Objectif</div><div class="method-desc">Précise ce que tu attends. « Je veux 3 pistes de direction artistique pour un visuel packaging. »</div></div></div>
+      <div class="method-item"><div class="method-letter">C</div><div><div class="method-word">Contexte</div><div class="method-desc">Donne le cadre du projet. Marque, marché, historique, contraintes.</div></div></div>
+      <div class="method-item"><div class="method-letter">K</div><div><div class="method-word">Key info</div><div class="method-desc">Les informations essentielles : palette, format, éléments obligatoires, interdits.</div></div></div>
+      <div class="method-item"><div class="method-letter">S</div><div><div class="method-word">Style</div><div class="method-desc">Ton, registre, format de sortie. Professionnel, décalé, premium.</div></div></div>
+      <div class="method-item"><div class="method-letter">T</div><div><div class="method-word">Tâche</div><div class="method-desc">L'action concrète demandée. « Rédige un brief structuré en 5 parties. »</div></div></div>
+      <div class="method-item"><div class="method-letter">A</div><div><div class="method-word">Audience</div><div class="method-desc">À qui s'adresse le résultat. Client, jury, équipe interne.</div></div></div>
+      <div class="method-item"><div class="method-letter">R</div><div><div class="method-word">Résultat</div><div class="method-desc">Le livrable attendu. Format, longueur, structure. « Un document de 2 pages avec visuels de référence. »</div></div></div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modalCaster" onclick="if(event.target===this)closeModals()">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">C.A.S.T.E.R.</div>
+      <div class="modal-subtitle">Structurer un prompt image (Midjourney, Firefly…)</div>
+      <button class="modal-close" onclick="closeModals()">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="method-item"><div class="method-letter">C</div><div><div class="method-word">Cible</div><div class="method-desc">Le sujet principal de l'image. « Un grain de café torréfié, vue rapprochée. »</div></div></div>
+      <div class="method-item"><div class="method-letter">A</div><div><div class="method-word">Action</div><div class="method-desc">Ce que fait le sujet. Mouvement, posture, interaction. « En train de tomber, en suspension. »</div></div></div>
+      <div class="method-item"><div class="method-letter">S</div><div><div class="method-word">Style</div><div class="method-desc">Direction artistique, univers visuel. « Éditorial luxe, épuré, fond monochrome. »</div></div></div>
+      <div class="method-item"><div class="method-letter">T</div><div><div class="method-word">Technique</div><div class="method-desc">Medium de rendu. Photo, illustration, 3D, aquarelle, gravure, flat vector.</div></div></div>
+      <div class="method-item"><div class="method-letter">E</div><div><div class="method-word">Émotion</div><div class="method-desc">L'ambiance, le mood. Chaleureux, dramatique, aérien, brut, intimiste.</div></div></div>
+      <div class="method-item"><div class="method-letter">R</div><div><div class="method-word">Rendu</div><div class="method-desc">Lumière, cadrage, finition. « Golden hour, contre-plongée, depth of field f/1.4. »</div></div></div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modalGlossaire" onclick="if(event.target===this)closeModals()">
+  <div class="modal" style="max-width:620px">
+    <div class="modal-header">
+      <div class="modal-title">Glossaire IA</div>
+      <div class="modal-subtitle">Les termes essentiels, en clair</div>
+      <button class="modal-close" onclick="closeModals()">×</button>
+    </div>
+    <div class="modal-body" style="padding:16px 24px 24px">
+      <input type="text" class="glossary-search" id="glossarySearch" placeholder="Chercher un terme…" oninput="filterGlossary()">
+      <div id="glossaryContent"></div>
+    </div>
+  </div>
+</div>
+
+<div class="header">
+  <div class="header-sub">IALS FORMATIONS</div>
+  <h1>Répertoire des exercices</h1>
+  <div class="header-count" id="headerCount"></div>
+  <div class="header-methods">
+    <button class="btn-method" onclick="openModal('modalRockstar')">R.O.C.K.S.T.A.R.</button>
+    <button class="btn-method" onclick="openModal('modalCaster')">C.A.S.T.E.R.</button>
+    <button class="btn-method" onclick="openModal('modalGlossaire')">GLOSSAIRE IA</button>
+  </div>
+</div>
+
+<div class="container">
+  <div class="search-bar">
+    <div class="search-wrap">
+      <span class="search-icon">⌕</span>
+      <input type="text" id="searchInput" placeholder="Rechercher un exercice, un outil, un thème…">
+    </div>
+    <button class="btn-filter" id="btnFilter" onclick="toggleFilters()">Filtres <span class="filter-badge" id="filterBadge" style="display:none">0</span></button>
+  </div>
+  <div class="filters-panel" id="filtersPanel" style="display:none">
+    <div class="filter-group"><div class="filter-label">Section</div><div class="filter-chips" id="sectionChips"></div></div>
+    <div class="filter-group"><div class="filter-label">Niveau</div><div class="filter-chips" id="niveauChips"></div></div>
+    <div class="filter-group"><div class="filter-label">Outils</div><div class="filter-chips" id="toolChips"></div></div>
+    <div class="filter-bottom">
+      <button class="chip chip-new" id="btnNew" onclick="toggleNew()">Nouveautés 2026 uniquement</button>
+      <button class="btn-clear" id="btnClear" onclick="clearAll()" style="display:none">Tout réinitialiser</button>
+    </div>
+  </div>
+  <div class="results-count" id="resultsCount"></div>
+  <div id="exerciseList"></div>
+  <div class="footer">
+    <div class="footer-brand">IALS</div>
+    <div class="footer-sub">Intelligence Artificielle La Suite · 2026</div>
+  </div>
+</div>
+
+<script>
+// ============================
+// CONFIGURATION RESSOURCES
+// Remplace cette URL par le lien racine de ton dossier Google Drive partagé.
+// Structure attendue : un sous-dossier par numéro d'exercice (ex: /01, /02…)
+// ============================
+const DRIVE_ROOT = ""; // Ex: "https://drive.google.com/drive/folders/XXXXX"
+
+const exercises = [
+  // A. PAR MÉTIER — Architecte
+  {id:1,title:"R.O.C.K.S.T.A.R. — Brief de concours",section:"Par métier",sub:"Architecte",consigne:"Rédiger un brief de concours pour convaincre un jury avec la méthode R.O.C.K.S.T.A.R.",outils:["ChatGPT"],source:"Formation Certifiante",niveau:"",profils:["Architectes"],isNew:false,objectif:"",hasIA:true,format:"",duree:"",placement:"",
+    etapes:["Choisis un concours d'architecture (réel ou fictif) : programme, site, contraintes.","Ouvre ChatGPT. Applique la méthode R.O.C.K.S.T.A.R. lettre par lettre.","Rédige le brief complet : Rôle (jury), Objectif (convaincre), Contexte (programme), Key info (contraintes site), Style (professionnel institutionnel), Tâche (présenter le parti pris), Audience (jury de concours), Résultat (note d'intention 2 pages).","Relis le brief généré. Identifie ce qui manque : parti pris architectural, références visuelles, vocabulaire métier.","Itère : ajoute tes corrections, relance ChatGPT avec des précisions.","Livrable : brief final prêt à pitcher."],
+    tips:"En autonomie, choisis un concours publié sur le site de l'Ordre des Architectes. Applique R.O.C.K.S.T.A.R. sans regarder la fiche méthode, puis compare.",
+    ressource:""},
+  {id:2,title:"Angles et lumières — Hall d'hôtel",section:"Par métier",sub:"Architecte",consigne:"Générer un hall d'entrée d'hôtel : plongée/contre-plongée, golden hour vs néon. Comparer.",outils:["Midjourney"],source:"Formation Certifiante",niveau:"",profils:["Architectes"],isNew:false,objectif:"",hasIA:true,format:"",duree:"",placement:"",
+    etapes:["Rédige un prompt de base décrivant un hall d'hôtel : matériaux, volumes, ambiance.","Génère 4 variantes en changeant l'angle : plongée, contre-plongée, vue frontale, vue 3/4.","Garde le même prompt, change la lumière : golden hour, néon froid, lumière zénithale, clair-obscur.","Affiche les 8 résultats côte à côte. Note les différences d'émotion et de lecture spatiale.","Choisis les 2 combinaisons les plus cohérentes avec un brief hôtellerie luxe.","Défends ton choix en 3 phrases : angle, lumière, émotion produite."],
+    tips:"Teste les mêmes prompts avec --style raw pour comparer l'impact de la stylisation MJ sur l'architecture.",
+    ressource:""},
+  {id:3,title:"Inspiration et idéation visuelle — Moodboard IA",section:"Par métier",sub:"Architecte",consigne:"Générer ambiances et styles visuels à partir de prompts. Rechercher références projets similaires. Livrable : moodboard IA + planche références.",outils:["Midjourney","ChatGPT","Perplexity"],source:"Formation Architectes",niveau:"",profils:["Architectes"],isNew:false,objectif:"",hasIA:true,format:"",duree:"",placement:"",
+    etapes:["Définis le programme architectural (logement collectif, hôtel, tiers-lieu…) et le site.","Avec Perplexity, recherche 5 projets de référence similaires (architectes, lieux, époques).","Avec ChatGPT, génère une liste de 10 mots-clés d'ambiance (matériaux, lumière, textures).","Dans Midjourney, génère 8 à 12 images exploratoires à partir de ces mots-clés.","Sélectionne 6 images. Assemble-les dans un moodboard (Photoshop, Figma ou Canva).","Ajoute les références projets réels à côté. Livrable : 1 planche moodboard + 1 planche références."],
+    tips:"Commence par Perplexity avant Midjourney. Les références réelles nourrissent les prompts. L'inverse donne des images jolies mais creuses.",
+    ressource:""},
+  {id:4,title:"Exploration conceptuelle — Variantes créatives",section:"Par métier",sub:"Architecte",consigne:"Rechercher concepts architecturaux via prompt. Générer variantes d'un même projet (formes, usages, atmosphères).",outils:["Midjourney","ChatGPT"],source:"Formation Architectes",niveau:"",profils:["Architectes"],isNew:false,objectif:"",hasIA:true,format:"",duree:"",placement:"",
+    etapes:["Choisis un programme simple (pavillon, kiosque, micro-habitat).","Avec ChatGPT, génère 5 concepts différents : organique, brutaliste, paramétrique, vernaculaire, minimaliste.","Traduis chaque concept en prompt Midjourney avec des termes architecturaux précis.","Génère 2 images par concept (10 images total).","Compare : quels concepts l'IA interprète bien, lesquels dérivent.","Note les termes de prompt qui fonctionnent et ceux qui échouent."],
+    tips:"Garde un carnet de termes architecturaux que Midjourney comprend bien. C'est ton glossaire de prompt métier.",
+    ressource:""},
+  {id:5,title:"De l'esquisse au rendu",section:"Par métier",sub:"Architecte",consigne:"Transformer un croquis en rendu réaliste. Livrable : rendu final.",outils:["Midjourney","Adobe Firefly","Photoshop"],source:"Formation Architectes",niveau:"",profils:["Architectes"],isNew:false,objectif:"",hasIA:true,format:"",duree:"",placement:"",
+    etapes:["Dessine un croquis rapide de ton projet (plan, façade ou perspective). Photo du croquis.","Uploade le croquis dans Midjourney avec /describe pour extraire le vocabulaire.","Construis un prompt à partir du vocabulaire extrait + tes intentions (matériaux, lumière, contexte).","Génère 4 variantes. Sélectionne la plus proche de ton intention.","Ouvre le résultat dans Photoshop. Corrige les incohérences (proportions, reflets, textures).","Livrable : rendu final HD, recadré, prêt à présenter."],
+    tips:"Scan ton croquis en haute résolution. Un croquis net donne un meilleur résultat qu'une photo de travers.",
+    ressource:""},
+  {id:6,title:"Image augmentée et DA",section:"Par métier",sub:"Architecte",consigne:"Collage d'images, création à partir d'espace vide, modification ciblée. Livrable : avant/après DA.",outils:["Midjourney","Photoshop","Nano Banana"],source:"Formation Architectes",niveau:"",profils:["Architectes"],isNew:false,objectif:"",hasIA:true,format:"",duree:"",placement:"",
+    etapes:["Choisis une photo de site existant (intérieur ou extérieur).","Identifie les zones à modifier : mobilier, végétation, matériaux, lumière.","Avec Nano Banana, fais des retouches ciblées (remplacement d'éléments, extension).","Avec Midjourney, génère des éléments complémentaires (mobilier, végétation, textures).","Assemble dans Photoshop : compositing, harmonisation lumière, colorimétrie.","Livrable : planche avant/après avec annotations des interventions DA."],
+    tips:"Le compositing est un métier. Si la lumière du fond et celle des éléments ajoutés ne correspondent pas, le montage se voit immédiatement.",
+    ressource:""},
+  {id:7,title:"Volumétrie et 3D assistée IA",section:"Par métier",sub:"Architecte",consigne:"Passer du 2D au volume. Modélisation 3D via prompt. Livrable : prototype 3D + série de volumes.",outils:["Midjourney","ChatGPT"],source:"Formation Architectes",niveau:"",profils:["Architectes"],isNew:false,objectif:"",hasIA:true,format:"",duree:"",placement:"",
+    etapes:["Pars d'un plan 2D ou d'une intention volumétrique écrite.","Avec ChatGPT, décris le volume en termes exploitables par Midjourney (axonométrie, isométrie, white model).","Génère 4 vues volumétriques en isométrie (prompt : isometric architectural model, white maquette, soft shadows).","Varie les proportions : allonge, empile, creuse, décale.","Sélectionne 3 volumes. Annote chaque choix : intention spatiale, usage, qualité architecturale.","Livrable : planche de 3 volumes annotés + le prompt qui a fonctionné."],
+    tips:"Le terme « white architectural model, studio lighting, isometric view » donne des résultats proches d'une vraie maquette blanche.",
+    ressource:""},
+  {id:8,title:"Contexte et narration de projet",section:"Par métier",sub:"Architecte",consigne:"Analyse contextuelle et urbaine d'un site. Livrable : fiche contexte créatif + carte sensible.",outils:["ChatGPT","Perplexity"],source:"Formation Architectes",niveau:"",profils:["Architectes"],isNew:false,objectif:"",hasIA:true,format:"",duree:"",placement:"",
+    etapes:["Choisis un site réel (adresse, quartier, ville).","Avec Perplexity, recherche : histoire du quartier, tissu urbain, contraintes PLU, ambiance.","Avec ChatGPT (méthode R.O.C.K.S.T.A.R.), rédige une fiche contexte créatif : histoire, usages, atmosphère, potentiel.","Identifie 3 enjeux du site (densité, mixité, patrimoine, mobilité).","Rédige une note de 10 lignes qui relie le contexte à ton parti pris architectural.","Livrable : fiche contexte + note d'intention."],
+    tips:"La fiche contexte est ton argumentaire de concours. Un bon contexte fait gagner des points avant même de montrer un plan.",
+    ressource:""},
+  {id:9,title:"Mise en récit et présentation",section:"Par métier",sub:"Architecte",consigne:"Slides de présentation, schémas explicatifs, vidéo courte. Livrable : slides concept/concours + vidéo teaser.",outils:["ChatGPT","Midjourney","Firefly vidéo"],source:"Formation Architectes",niveau:"",profils:["Architectes"],isNew:false,objectif:"",hasIA:true,format:"",duree:"",placement:"",
+    etapes:["Structure ta présentation : 1) contexte, 2) concept, 3) images, 4) détails, 5) conclusion.","Avec ChatGPT, rédige les textes de chaque slide (concis, parti pris affirmé).","Avec Midjourney, génère les visuels clés (perspectives, ambiances, détails).","Assemble dans Keynote/PowerPoint. Respecte une cohérence graphique (palette, typo).","Avec Firefly vidéo, anime 1 perspective en vidéo courte (4s, mouvement lent).","Livrable : deck de présentation + 1 vidéo teaser."],
+    tips:"La vidéo IA sur un rendu architectural donne un effet « visite immersive » très convaincant en jury. Garde le mouvement lent et fluide.",
+    ressource:""},
+  // Photographe
+  {id:10,title:"R.O.C.K.S.T.A.R. — Texte d'expo photo",section:"Par métier",sub:"Photographe",consigne:"Écrire le texte de présentation d'une expo photo avec R.O.C.K.S.T.A.R.",outils:["ChatGPT"],source:"Formation Certifiante",niveau:"",profils:["Photographes"],isNew:false,objectif:"",hasIA:true,format:"",duree:"",placement:"",
+    etapes:["Choisis une série photo (réelle ou fictive) : thème, nombre d'images, intention.","Applique R.O.C.K.S.T.A.R. : Rôle (commissaire d'expo), Objectif (texte mural), Contexte (galerie, public), Key info (série, technique, sujet), Style (littéraire mais accessible), Tâche (rédiger), Audience (visiteurs), Résultat (texte de 150 mots).","Génère le texte. Relis : le ton correspond-il à l'univers de la série ?","Itère en ajustant le Style et l'Audience.","Teste 2 registres : institutionnel vs intime. Compare.","Livrable : texte final prêt à imprimer."],
+    tips:"Un bon texte d'expo ne décrit pas les images. Il donne une clé de lecture que le visiteur n'aurait pas trouvée seul.",
+    ressource:""},
+  {id:11,title:"Angles et lumières — Portrait studio",section:"Par métier",sub:"Photographe",consigne:"Portrait studio : face / 3/4, Rembrandt vs diffuse. Comparer.",outils:["Midjourney"],source:"Formation Certifiante",niveau:"",profils:["Photographes"],isNew:false,objectif:"",hasIA:true,format:"",duree:"",placement:"",
+    etapes:["Écris un prompt de base : portrait studio, fond uni, sujet neutre.","Génère en face (front view) et en 3/4 (three-quarter view). Compare.","Garde le même cadrage, change la lumière : Rembrandt lighting vs soft diffused light.","Ajoute un troisième setup : split lighting, high contrast.","Mets les 6 résultats côte à côte. Note : quelles combinaisons l'IA reproduit fidèlement ?","Identifie les termes de lumière que Midjourney interprète correctement et ceux qu'il ignore."],
+    tips:"Midjourney interprète « Rembrandt lighting » de façon approximative. Ajoute « triangle of light on cheek, shadow side » pour un résultat plus précis.",
+    ressource:""},
+  {id:12,title:"Shooting virtuel — Série portrait studio",section:"Par métier",sub:"Photographe",consigne:"4 portraits studio, setup 2 softbox + 1 rim light. Varier fond et tenue, garder la cohérence lumière via --sref + prompt technique identique.",outils:["Midjourney"],source:"",niveau:"Intermédiaire",profils:["Photographes"],isNew:true,objectif:"Transposer l'expertise studio dans le prompt. Vérifier si l'IA reproduit un schéma d'éclairage.",hasIA:true,format:"",duree:"",placement:"",
+    etapes:["Rédige un prompt technique précis : « studio portrait, 2 softbox 45° key and fill, 1 rim light behind subject, [fond], [tenue] ».","Génère le premier portrait. Si le résultat convient, copie le --sref de cette image.","Génère 3 portraits supplémentaires en changeant fond et tenue, mais en gardant le même --sref et le même prompt technique lumière.","Compare la cohérence lumière sur les 4 images. Le schéma d'éclairage est-il stable ?","Note les écarts : l'IA change-t-elle la direction de la lumière malgré le prompt ?","Livrable : série de 4 portraits + analyse de la cohérence."],
+    tips:"Le --sref stabilise le style global, pas le schéma d'éclairage. Si la lumière dérive, ajoute --style raw pour réduire l'interprétation artistique de MJ.",
+    ressource:""},
+  {id:13,title:"Extension d'environnement — Outpainting",section:"Par métier",sub:"Photographe",consigne:"Photo réelle recadrée serré → étendre le cadre (Zoom Out ou remplissage génératif). Jointure invisible.",outils:["Midjourney","Photoshop"],source:"",niveau:"Intermédiaire",profils:["Photographes","Retoucheurs"],isNew:true,objectif:"Maîtriser le compositing IA. Cohérence lumière et perspective.",hasIA:true,format:"",duree:"",placement:"",
+    etapes:["Choisis une photo réelle recadrée serré (portrait, détail produit, scène urbaine).","Uploade dans Midjourney. Applique Zoom Out (1.5x puis 2x). Observe l'extension.","Vérifie : la perspective est-elle cohérente ? La lumière suit-elle la direction originale ?","Alternative Photoshop : sélection des bords + remplissage génératif. Compare avec le résultat MJ.","Identifie les jointures visibles. Corrige dans Photoshop (tampon, lissage, courbes).","Livrable : image finale étendue, jointure invisible."],
+    tips:"Photoshop gère mieux les extensions réalistes. Midjourney crée des extensions plus « créatives » mais moins fidèles à la photo source.",
+    ressource:""},
+  {id:14,title:"Harmonisation lumière — Compositing photo + IA",section:"Par métier",sub:"Photographe",consigne:"Portrait réel (lumière latérale gauche) + fond IA. Assembler dans Photoshop. Corriger lumière, ombres, colorimétrie.",outils:["Midjourney","Photoshop","Nano Banana"],source:"",niveau:"Intermédiaire",profils:["Photographes","Retoucheurs"],isNew:true,objectif:"L'IA ne gère pas la cohérence lumière entre sources réelles et générées.",hasIA:true,format:"",duree:"",placement:"",
+    etapes:["Prends ou choisis un portrait avec une lumière latérale gauche marquée.","Avec Midjourney, génère un fond d'environnement avec une lumière cohérente (source à gauche).","Détoure le portrait dans Photoshop. Place-le sur le fond IA.","Vérifie : direction des ombres, température de couleur, intensité. Ajuste via Camera Raw.","Ajoute une ombre portée cohérente. Corrige la colorimétrie avec des courbes.","Livrable : compositing final + version annotée des corrections."],
+    tips:"L'erreur classique : le portrait est en lumière chaude, le fond IA en lumière froide. Unifie la température avant tout le reste.",
+    ressource:""},
+  {id:15,title:"Reproduction de style — Film stock",section:"Par métier",sub:"Photographe",consigne:"3 références (Kodak Portra 400, Fuji Velvia, Tri-X). Même sujet par film stock. Comparer grain, saturation, contraste.",outils:["Midjourney"],source:"",niveau:"Intermédiaire",profils:["Photographes"],isNew:true,objectif:"Vocabulaire technique photo dans les prompts IA.",hasIA:true,format:"",duree:"",placement:"",
+    etapes:["Choisis un sujet simple (portrait, nature morte, paysage urbain).","Prompt 1 : même sujet + « shot on Kodak Portra 400, soft warm tones, fine grain ».","Prompt 2 : même sujet + « shot on Fuji Velvia 50, vivid saturated colors, high contrast ».","Prompt 3 : même sujet + « shot on Kodak Tri-X 400, black and white, visible grain, high contrast ».","Affiche les 3 résultats côte à côte. Compare grain, saturation, contraste, rendu des peaux.","Note : quels termes techniques l'IA interprète correctement ? Lesquels sont ignorés ?"],
+    tips:"Ajoute --style raw pour que Midjourney respecte davantage le vocabulaire technique photo sans ajouter sa propre interprétation esthétique.",
+    ressource:""},
+  // Illustrateur
+  {id:16,title:"R.O.C.K.S.T.A.R. — Pitch BD",section:"Par métier",sub:"Illustrateur",consigne:"Script pour pitcher une BD à un éditeur avec R.O.C.K.S.T.A.R.",outils:["ChatGPT"],source:"Formation Certifiante",niveau:"",profils:["Illustrateurs"],isNew:false,objectif:"",hasIA:true,format:"",duree:"",placement:"",
+    etapes:["Définis ton projet BD : genre, univers, personnage principal, arc narratif.","Applique R.O.C.K.S.T.A.R. : Rôle (éditeur BD), Objectif (pitch convaincant), Contexte (envoi à un éditeur), Key info (genre, cible, nombre de pages), Style (professionnel, passionné), Tâche (rédiger le pitch), Audience (comité éditorial), Résultat (document 1 page).","Génère le pitch. Vérifie : le hook est-il percutant dans les 2 premières lignes ?","Itère en testant 2 angles : angle « marché » (comparable à…) vs angle « auteur » (vision personnelle).","Choisis la version la plus convaincante.","Livrable : pitch 1 page prêt à envoyer."],
+    tips:"Un pitch BD tient en 3 éléments : le personnage, le conflit, le ton visuel. Si tu ne peux pas le résumer en une phrase, le projet n'est pas mûr.",
+    ressource:""},
+  {id:17,title:"Angles et lumières — Personnage fantastique",section:"Par métier",sub:"Illustrateur",consigne:"Personnage fantastique en contre-plongée dramatique, lumière lunaire puis néon.",outils:["Midjourney"],source:"Formation Certifiante",niveau:"",profils:["Illustrateurs"],isNew:false,objectif:"",hasIA:true,format:"",duree:"",placement:"",
+    etapes:["Décris un personnage fantastique original (morphologie, costume, accessoire distinctif).","Prompt 1 : personnage + « dramatic low angle, moonlight, dark atmosphere ».","Prompt 2 : même personnage + « low angle, neon glow, cyberpunk lighting ».","Compare l'impact émotionnel : la lumière lunaire crée du mystère, le néon crée de l'énergie.","Teste un 3e éclairage au choix (backlight silhouette, golden hour, underwater caustics).","Choisis la version qui raconte le mieux le personnage. Justifie en 2 phrases."],
+    tips:"La contre-plongée agrandit le personnage et le rend héroïque. La plongée le rapetisse et le rend vulnérable. Choisis en fonction de la narration, pas du « cool ».",
+    ressource:""},
+  {id:18,title:"Character design — Fiche personnage",section:"Par métier",sub:"Illustrateur",consigne:"Personnage original : face, 3/4, profil, dos. Même style graphique. Brief ChatGPT → vue frontale MJ → dériver avec Omni-Ref.",outils:["ChatGPT","Midjourney"],source:"",niveau:"Intermédiaire",profils:["Illustrateurs","DA"],isNew:true,objectif:"Consistance personnage. Livrable type fiche chara design.",hasIA:true,format:"",duree:"",placement:"",
+    etapes:["Avec ChatGPT, rédige un brief personnage : morphologie, costume, palette, trait distinctif, personnalité.","Traduis le brief en prompt Midjourney. Génère la vue frontale (front view, character sheet, white background).","Sélectionne la meilleure version. Note son URL pour --omniref.","Génère la vue 3/4 en ajoutant --omniref [URL] + « three-quarter view ».","Génère le profil et le dos avec la même méthode.","Assemble les 4 vues sur une planche A4 (Photoshop ou Figma). Livrable : fiche chara design."],
+    tips:"Le --omniref fonctionne mieux si ta vue frontale est nette, centrée, sur fond blanc. Plus l'image source est propre, plus les dérivations sont cohérentes.",
+    ressource:""},
+  {id:19,title:"Séquence narrative — 3 cases BD",section:"Par métier",sub:"Illustrateur",consigne:"3 cases : situation, action, résolution. Même personnage, cadrage narratif (plan large → gros plan → plan moyen).",outils:["Midjourney","ChatGPT"],source:"",niveau:"Intermédiaire",profils:["Illustrateurs"],isNew:true,objectif:"Narration visuelle séquentielle. Consistance multi-cases.",hasIA:true,format:"",duree:"",placement:"",
+    etapes:["Avec ChatGPT, écris une micro-histoire en 3 temps : situation, action, résolution.","Définis le cadrage de chaque case : plan large (situation), gros plan (action), plan moyen (résolution).","Génère la case 1 dans Midjourney. Sélectionne. Note l'URL pour --omniref.","Génère les cases 2 et 3 avec --omniref pour garder le même personnage.","Vérifie la consistance : costume, couleur de cheveux, morphologie. Corrige si dérive.","Assemble les 3 cases sur une bande horizontale. Livrable : strip 3 cases."],
+    tips:"Le gros plan (case 2) doit créer une rupture de rythme visuel. C'est le moment d'impact. Si les 3 cases ont le même cadrage, la narration tombe à plat.",
+    ressource:""},
+  {id:20,title:"Style transfer — 1 scène, 5 styles",section:"Par métier",sub:"Illustrateur",consigne:"Scène simple (renard en forêt) dans 5 styles : aquarelle, ligne claire, pixel art, gravure, flat vector. Côte à côte.",outils:["Midjourney"],source:"",niveau:"Débutant",profils:["Illustrateurs","Graphistes"],isNew:true,objectif:"Vocabulaire stylistique. Relation termes de style ↔ rendu MJ.",hasIA:true,format:"",duree:"",placement:"",
+    etapes:["Choisis une scène simple et descriptive : « a red fox standing in a misty forest ».","Génère 5 versions en ajoutant le style à la fin du prompt : watercolor, ligne claire, pixel art, engraving, flat vector illustration.","Affiche les 5 résultats côte à côte.","Pour chaque style, note : ce que MJ a bien interprété, ce qui dérive.","Identifie les termes de style que tu réutiliseras dans tes futurs prompts.","Livrable : planche comparative 5 styles + glossaire personnel."],
+    tips:"« Ligne claire » est un terme francophone. Midjourney le comprend, mais « clean line art, Hergé-inspired » (sans citer le nom) donne un résultat plus précis.",
+    ressource:""},
+  {id:21,title:"Mascotte de marque — 3 poses",section:"Par métier",sub:"Illustrateur",consigne:"Mascotte jus de fruits bio : présentation, célébration, clin d'œil. Traité identique. Test : reconnaît-on le même personnage ?",outils:["Midjourney","Photoshop"],source:"",niveau:"Intermédiaire",profils:["Illustrateurs","DA packaging"],isNew:true,objectif:"Mascotte en contexte packaging réel. Consistance stricte.",hasIA:true,format:"",duree:"",placement:"",
+    etapes:["Rédige le brief de la mascotte : forme (fruit, animal, hybride), palette, trait distinctif, personnalité.","Génère la pose 1 (présentation, face, sourire) dans Midjourney. Sélectionne. Note l'URL pour --omniref.","Génère la pose 2 (célébration, bras levés) avec --omniref.","Génère la pose 3 (clin d'œil, posture espiègle) avec --omniref.","Test de reconnaissance : montre les 3 poses à quelqu'un. Reconnaît-il le même personnage sans hésitation ?","Intègre la mascotte sur un mockup packaging (Photoshop). Livrable : 3 poses + 1 mockup."],
+    tips:"La consistance d'une mascotte repose sur 3 marqueurs : la silhouette, l'accessoire, la palette. Si ces 3 éléments sont stables, le personnage est reconnaissable.",
+    ressource:""},
+  // Graphiste / DA
+  {id:22,title:"R.O.C.K.S.T.A.R. — Baseline + claim packaging",section:"Par métier",sub:"Graphiste / DA",consigne:"Baseline et claim pour un packaging avec R.O.C.K.S.T.A.R.",outils:["ChatGPT"],source:"Formation Certifiante",niveau:"",profils:["Graphistes","DA"],isNew:false,objectif:"",hasIA:true,format:"",duree:"",placement:"",
+    etapes:["Choisis un produit (alimentaire, cosmétique, boisson) et sa cible.","Applique R.O.C.K.S.T.A.R. avec le Rôle « concepteur-rédacteur packaging ».","Demande 5 propositions de baseline (slogan permanent de la marque).","Demande 5 propositions de claim (accroche produit temporaire).","Évalue chaque proposition : mémorisation, différenciation, cohérence avec le positionnement.","Sélectionne 1 baseline + 1 claim. Justifie ton choix."],
+    tips:"La baseline dit qui tu es (intemporel). Le claim dit ce que tu vends maintenant (temporaire). Ne confonds pas les deux.",
+    ressource:""},
+  {id:23,title:"Angles et lumières — Packshot cosmétique",section:"Par métier",sub:"Graphiste / DA",consigne:"Packshot cosmétique : face vs plongée, softbox vs contrastée.",outils:["Midjourney"],source:"Formation Certifiante",niveau:"",profils:["Graphistes","DA"],isNew:false,objectif:"",hasIA:true,format:"",duree:"",placement:"",
+    etapes:["Décris un produit cosmétique (flacon, tube, pot) avec matière et couleur.","Génère en vue face (front view, eye level) + softbox diffuse.","Génère en plongée (top-down view, 45° angle) + éclairage contrasté.","Compare : quelle combinaison valorise mieux le produit ?","Teste un 3e setup : éclairage latéral dramatique, fond sombre.","Choisis le meilleur rendu pour un usage e-commerce vs un usage éditorial."],
+    tips:"Le packshot e-commerce demande une lumière neutre et un fond blanc. Le packshot éditorial autorise l'ombre, le contraste, l'ambiance. Adapte ton prompt à l'usage.",
+    ressource:""},
+  // Chargé(e) de com
+  {id:24,title:"R.O.C.K.S.T.A.R. — Plan éditorial Instagram",section:"Par métier",sub:"Chargé(e) de com",consigne:"Mini plan éditorial Instagram marque lifestyle avec R.O.C.K.S.T.A.R.",outils:["ChatGPT"],source:"Formation Certifiante",niveau:"",profils:["Chargés de com"],isNew:false,objectif:"",hasIA:true,format:"",duree:"",placement:"",
+    etapes:["Définis la marque : secteur, cible, ton, valeurs.","Applique R.O.C.K.S.T.A.R. avec le Rôle « community manager senior ».","Demande un plan éditorial sur 2 semaines : 8 posts, avec pour chacun le sujet, le format (carrousel, reel, story, post), le message clé.","Vérifie l'alternance : contenu produit, contenu valeur, contenu engagement, contenu coulisses.","Ajuste le plan en fonction de ta réalité (ressources visuelles disponibles).","Livrable : plan éditorial 2 semaines, prêt à produire."],
+    tips:"Un plan éditorial sans visuels associés est une liste de courses. Associe chaque post à une direction visuelle dès la planification.",
+    ressource:""},
+  {id:25,title:"Angles et lumières — Visuel campagne RS",section:"Par métier",sub:"Chargé(e) de com",consigne:"Visuel campagne RS : plongée vs contre-plongée, ambiance colorée.",outils:["Midjourney"],source:"Formation Certifiante",niveau:"",profils:["Chargés de com"],isNew:false,objectif:"",hasIA:true,format:"",duree:"",placement:"",
+    etapes:["Définis le sujet de la campagne : produit, événement, message.","Génère en plongée (vue du dessus, flat lay style).","Génère en contre-plongée (vue du dessous, effet monumental).","Pour chaque angle, teste 2 palettes : vive/saturée vs pastel/douce.","Compare les 4 résultats. Lequel fonctionne le mieux sur un feed Instagram ?","Choisis et justifie : angle + palette."],
+    tips:"Sur Instagram, les couleurs vives arrêtent le scroll. Les pastels créent de la cohérence de feed. L'objectif dicte le choix.",
+    ressource:""},
+  // B. PAR COMPÉTENCE
+  {id:26,title:"Brief visuel structuré — Packaging café",section:"Par compétence",sub:"ChatGPT : structurer le brief",consigne:"Brief visuel packaging café : grains torréfiés fond rouge, deux tasses basses. R.O.C.K.S.T.A.R.",outils:["ChatGPT"],source:"Certifiante Jour 1",niveau:"",profils:["Tous profils"],isNew:false,objectif:"",hasIA:true,format:"",duree:"",placement:"",
+    etapes:["Lis le brief : grains de café torréfiés sur fond rouge, deux tasses basses en céramique.","Applique R.O.C.K.S.T.A.R. dans ChatGPT pour structurer ce brief en document exploitable.","Le brief doit contenir : description visuelle précise, palette (rouge, brun, crème), cadrage, ambiance, format.","Identifie ce qui manque dans le brief original : quelle lumière ? quel angle ? quel mood ?","Complète le brief avec tes recommandations DA.","Livrable : brief structuré 1 page, prêt à transformer en prompt Midjourney."],
+    tips:"Le mot « précisément » dans un prompt ChatGPT force l'IA à respecter les contraintes au lieu de les interpréter librement.",
+    ressource:""},
+  {id:27,title:"3 pistes de DA — Chipolatas GMS",section:"Par compétence",sub:"ChatGPT : structurer le brief",consigne:"3 pistes DA pour chipolatas grillées packaging GMS.",outils:["ChatGPT"],source:"Certifiante Jour 1",niveau:"",profils:["Tous profils"],isNew:false,objectif:"",hasIA:true,format:"",duree:"",placement:"",
+    etapes:["Contexte : packaging chipolatas pour la grande distribution. Cible famille.","Avec ChatGPT, demande 3 pistes DA distinctes (pas 3 variations du même concept).","Piste 1 : approche appétence (gros plan, texture, couleur grillée).","Piste 2 : approche usage (barbecue, convivialité, famille).","Piste 3 : approche premium (fond noir, lumière léchée, minimaliste).","Pour chaque piste, note : angle photo, palette, typo, accroche. Livrable : 3 fiches DA."],
+    tips:"En GMS, le packaging a 3 secondes pour convaincre. Teste tes pistes sur ce critère : laquelle arrête le regard en linéaire ?",
+    ressource:""},
+  {id:28,title:"Brief flou → prompt Midjourney",section:"Par compétence",sub:"ChatGPT : structurer le brief",consigne:"Transformer brief client flou en prompt exploitable. Méthode C.A.S.T.E.R.",outils:["ChatGPT","Midjourney"],source:"Certifiante Jour 1",niveau:"",profils:["Tous profils"],isNew:false,objectif:"",hasIA:true,format:"",duree:"",placement:"",
+    etapes:["Lis le brief flou du client (fourni par le formateur ou inventé).","Identifie les zones d'ombre : que manque-t-il ? (sujet, style, technique, émotion, rendu).","Avec ChatGPT, reformule le brief en utilisant la grille C.A.S.T.E.R. : Cible, Action, Style, Technique, Émotion, Rendu.","Transforme la grille C.A.S.T.E.R. en prompt Midjourney exploitable.","Génère l'image dans Midjourney. Compare avec l'intention initiale du brief.","Si le résultat dérive, identifie quel élément C.A.S.T.E.R. était trop vague. Corrige et relance."],
+    tips:"Un brief flou = un résultat aléatoire. Le temps passé à structurer le brief avec C.A.S.T.E.R. se récupère en itérations évitées.",
+    ressource:""},
+  // ChatGPT image
+  {id:29,title:"Exercice n°1 — Tasses rouges + grains",section:"Par compétence",sub:"ChatGPT : génération image",consigne:"Visuel grains de café + deux tasses roses basses. Précision, contrainte, mot « précisément ».",outils:["ChatGPT"],source:"Certifiante Jour 1",niveau:"",profils:["Tous profils"],isNew:false,objectif:"",hasIA:true,format:"",duree:"",placement:"",
+    etapes:["Rédige un prompt dans ChatGPT : « Génère précisément un visuel de grains de café torréfiés avec deux tasses basses roses en céramique. »","Observe le résultat. Les tasses sont-elles roses ? Basses ? Les grains sont-ils torréfiés ?","Si un élément manque, reformule en insistant : « Il doit y avoir précisément 2 tasses, pas 3. »","Teste l'impact du mot « précisément » : génère sans, puis avec. Compare.","Note les contraintes que ChatGPT respecte et celles qu'il ignore.","Livrable : 3 versions + analyse des écarts."],
+    tips:"ChatGPT image ne compte pas bien. Pour « 2 tasses », tu auras parfois 3. Insiste avec « exactly two » ou « precisely two » en anglais dans le prompt.",
+    ressource:""},
+  {id:30,title:"Exercice n°2 — Illustrer les recettes",section:"Par compétence",sub:"ChatGPT : génération image",consigne:"Illustrer recettes, trouver le workflow ensemble.",outils:["ChatGPT"],source:"Certifiante Jour 1",niveau:"",profils:["Tous profils"],isNew:false,objectif:"",hasIA:true,format:"",duree:"",placement:"",
+    etapes:["Choisis une recette (simple : 5 ingrédients max).","Demande à ChatGPT de générer une illustration de la recette finalisée (plat dressé).","Évalue : l'illustration donne-t-elle envie ? Le plat est-il reconnaissable ?","Teste un autre style : photo réaliste vs illustration aquarelle vs flat design.","Définis le workflow qui fonctionne le mieux pour illustrer des recettes en série.","Livrable : 1 recette illustrée dans 3 styles + choix du workflow retenu."],
+    tips:"Pour les recettes, le style « editorial food photography, overhead view, marble surface » donne les résultats les plus professionnels.",
+    ressource:""},
+  // MJ fondamentaux
+  {id:31,title:"Élément isolé — Grains de café",section:"Par compétence",sub:"Midjourney : fondamentaux",consigne:"Grains de café en perspective, fond rouge Pantone 485C. C.A.S.T.E.R.",outils:["Midjourney"],source:"Certifiante Jour 1",niveau:"",profils:["Tous profils"],isNew:false,objectif:"",hasIA:true,format:"",duree:"",placement:"",
+    etapes:["Applique C.A.S.T.E.R. : Cible (grains de café torréfiés), Action (dispersés, en mouvement), Style (packshot food), Technique (photo), Émotion (appétence, chaleur), Rendu (fond Pantone 485C, perspective 3/4).","Traduis en prompt Midjourney.","Génère 4 variantes. Évalue : le rouge correspond-il au Pantone 485C ?","Ajuste le prompt si nécessaire (« deep red background #ED1C24 »).","Sélectionne la meilleure version. Upscale.","Livrable : visuel final HD."],
+    tips:"Midjourney ne lit pas les codes Pantone. Convertis en hex (#ED1C24 pour le 485C) ou décris la couleur (« bright tomato red »).",
+    ressource:""},
+  {id:32,title:"Key visual — Fourchette + truite fumée",section:"Par compétence",sub:"Midjourney : fondamentaux",consigne:"Key visual fourchette + truite fumée, mouvement élégant.",outils:["Midjourney"],source:"Certifiante Jour 1",niveau:"",profils:["Tous profils"],isNew:false,objectif:"",hasIA:true,format:"",duree:"",placement:"",
+    etapes:["Rédige le prompt : fourchette en argent, tranche de truite fumée enroulée, mouvement élégant, fond épuré.","Génère 4 variantes. Évalue : le mouvement est-il lisible ? L'élégance est-elle au rendez-vous ?","Teste des variantes de mouvement : « suspended in air », « delicately balanced », « mid-fall ».","Affine la lumière : backlight pour l'éclat du poisson, rim light sur la fourchette.","Sélectionne. Upscale.","Livrable : key visual food prêt à intégrer dans un layout."],
+    tips:"Le mouvement en food photography fonctionne mieux avec « frozen motion » qu'avec « dynamic ». L'un fige l'instant, l'autre crée du flou.",
+    ressource:""},
+  {id:33,title:"3 angles + 2 lumières — Packshot tasses",section:"Par compétence",sub:"Midjourney : fondamentaux",consigne:"Packshot tasses roses : 3 angles, 2 lumières. Comparer.",outils:["Midjourney"],source:"Certifiante Jour 1",niveau:"",profils:["Tous profils"],isNew:false,objectif:"",hasIA:true,format:"",duree:"",placement:"",
+    etapes:["Prompt de base : tasses roses en céramique, fond neutre.","Génère 3 angles : face (eye level), plongée (45°), top-down.","Pour chaque angle, génère 2 lumières : softbox diffuse + éclairage latéral contrasté.","6 images au total. Mets-les en grille 3x2.","Compare : quel angle + lumière donne le meilleur packshot commercial ?","Note les termes de prompt qui contrôlent efficacement l'angle et la lumière."],
+    tips:"Le « top-down view » fonctionne très bien pour les objets plats (assiettes, cosmétiques). Pour les objets hauts (bouteilles, tasses), préfère le 3/4.",
+    ressource:""},
+  {id:34,title:"Exercice « 10 mots »",section:"Par compétence",sub:"Midjourney : fondamentaux",consigne:"Image cible, prompt < 10 mots.",outils:["Midjourney"],source:"Certifiante Jour 1",niveau:"",profils:["Tous profils"],isNew:false,objectif:"",hasIA:true,format:"",duree:"",placement:"",
+    etapes:["Le formateur montre une image cible.","Rédige un prompt de moins de 10 mots pour t'en approcher le plus possible.","Génère. Compare ton résultat avec l'image cible.","Identifie les mots les plus efficaces de ton prompt (ceux qui ont le plus d'impact visuel).","Tour de table : chaque stagiaire montre son résultat et son prompt.","Discussion : quels mots sont « à haute valeur » dans un prompt court ?"],
+    tips:"Les mots les plus puissants dans un prompt court : le sujet, le style, la lumière. Tout le reste est optionnel quand tu n'as que 10 mots.",
+    ressource:""},
+  {id:35,title:"Prompt Prévert vs Balzac",section:"Par compétence",sub:"Midjourney : fondamentaux",consigne:"Même scène : prompt court vs long. Comparer.",outils:["Midjourney"],source:"Certifiante Jour 1",niveau:"",profils:["Tous profils"],isNew:false,objectif:"",hasIA:true,format:"",duree:"",placement:"",
+    etapes:["Choisis une scène (paysage, portrait, nature morte).","Prompt Prévert : 5 à 8 mots, poétique, évocateur.","Prompt Balzac : 40 à 60 mots, descriptif, technique, exhaustif.","Génère les deux. Compare.","Analyse : le prompt court laisse plus de liberté à l'IA. Le prompt long contrôle davantage. Lequel correspond à ton intention ?","Conclusion : le bon prompt n'est ni court ni long, il est précis."],
+    tips:"Un prompt court + --sref donne souvent un meilleur résultat qu'un prompt long sans référence de style. La référence visuelle remplace 30 mots.",
+    ressource:""},
+  // MJ contrôle
+  {id:36,title:"Itérations — Madeleines",section:"Par compétence",sub:"Midjourney : contrôle",consigne:"Madeleines : perles de sucre, irrégularité, enfoncement. 3 itérations min.",outils:["Midjourney"],source:"Certifiante Jour 1",niveau:"",profils:["Tous profils"],isNew:false,objectif:"",hasIA:true,format:"",duree:"",placement:"",
+    etapes:["Prompt initial : madeleines dorées, perles de sucre, légère irrégularité artisanale.","Génère. Évalue : les perles sont-elles visibles ? L'irrégularité est-elle là ? L'enfoncement caractéristique est-il marqué ?","Itération 1 : ajuste le terme manquant (ex: « sugar pearl topping, uneven golden crust, deep belly button indent »).","Itération 2 : ajuste la lumière et le cadrage pour sublimer la texture.","Itération 3 : affine les détails finaux (brillance, profondeur de champ).","Livrable : 3 itérations documentées + image finale."],
+    tips:"Le terme « belly button indent » pour l'enfoncement de la madeleine fonctionne mieux que « indentation » qui reste vague.",
+    ressource:""},
+  {id:37,title:"Describe — Packaging concurrent",section:"Par compétence",sub:"Midjourney : contrôle",consigne:"Analyser packaging concurrent avec Describe, extraire vocabulaire, réappliquer.",outils:["Midjourney"],source:"Certifiante Jour 1",niveau:"",profils:["Tous profils"],isNew:false,objectif:"",hasIA:true,format:"",duree:"",placement:"",
+    etapes:["Choisis un packaging concurrent que tu trouves réussi (photo ou capture).","Uploade dans Midjourney, lance /describe.","Lis les 4 descriptions proposées. Identifie les mots-clés de style, lumière, composition.","Extrais 5 à 8 termes réutilisables (ex: « editorial product photography, soft gradient backdrop »).","Réinjecte ces termes dans un nouveau prompt pour ton propre produit.","Compare : le vocabulaire extrait donne-t-il un résultat proche du concurrent ? Ajuste."],
+    tips:"Ne copie pas le prompt Describe tel quel. Extrais les termes de style et intègre-les à ton propre brief. L'objectif est l'inspiration, pas la copie.",
+    ressource:""},
+  {id:38,title:"Exploration des paramètres",section:"Par compétence",sub:"Midjourney : contrôle",consigne:"Image préférée → tester Vary, Upscale, Remix, Pan, Zoom Out, Edit, Rerun.",outils:["Midjourney"],source:"Certifiante Jour 1",niveau:"",profils:["Tous profils"],isNew:false,objectif:"",hasIA:true,format:"",duree:"",placement:"",
+    etapes:["Génère une image que tu apprécies. Sélectionne-la (U1, U2, U3 ou U4).","Teste Vary (Subtle) : qu'est-ce qui change ? Qu'est-ce qui reste ?","Teste Vary (Strong) : compare avec Subtle. Quel degré de variation préfères-tu ?","Teste Pan (gauche, droite, haut, bas) : l'extension est-elle cohérente ?","Teste Zoom Out (1.5x, 2x) : que fait l'IA quand elle imagine le hors-champ ?","Teste Rerun : la même image sort-elle ? Non. Pourquoi ? Discussion sur le seed."],
+    tips:"Vary Subtle = ajustement fin (corrections). Vary Strong = nouvelle direction (exploration). Choisis en fonction de ton avancement dans le projet.",
+    ressource:""},
+  {id:39,title:"Blend — Fusion d'images",section:"Par compétence",sub:"Midjourney : contrôle",consigne:"Fusionner deux images avec Blend.",outils:["Midjourney"],source:"Certifiante Jour 1",niveau:"",profils:["Tous profils"],isNew:false,objectif:"",hasIA:true,format:"",duree:"",placement:"",
+    etapes:["Choisis 2 images sources (photo perso, image libre de droits, ou résultat MJ précédent).","Lance /blend avec les 2 images.","Observe le résultat : quels éléments de chaque image l'IA a-t-elle gardés ?","Teste en inversant l'ordre des images. Le résultat change-t-il ?","Teste un Blend à 3 images. Le résultat est-il plus riche ou plus confus ?","Identifie les cas d'usage : Blend fonctionne bien pour les textures, les ambiances. Moins bien pour les compositions précises."],
+    tips:"Blend fonctionne mieux avec des images de même ratio et de même tonalité. Deux images très différentes donnent un résultat imprévisible.",
+    ressource:""},
+  // MJ avancé
+  {id:40,title:"5 prompts de qualité — Crash test",section:"Par compétence",sub:"Midjourney : avancé",consigne:"5 prompts sur 5 sujets industrie : 1 personnage, 1 lieu, 1 objet.",outils:["Midjourney"],source:"Intermédiaire",niveau:"",profils:["Tous profils"],isNew:false,objectif:"",hasIA:true,format:"",duree:"",placement:"",
+    etapes:["Choisis 5 sujets liés à ton industrie : 1 personnage, 1 lieu, 1 objet, 2 au choix.","Rédige 5 prompts de qualité professionnelle (minimum 20 mots chacun, structurés C.A.S.T.E.R.).","Génère les 5 images.","Auto-évalue chaque résultat sur 3 critères : fidélité au brief, qualité technique, exploitabilité pro.","Identifie le prompt le plus réussi et le moins réussi. Analyse pourquoi.","Livrable : 5 images + 5 prompts + auto-évaluation."],
+    tips:"Un prompt « de qualité » ne signifie pas un prompt long. Il signifie un prompt où chaque mot a un impact visuel mesurable.",
+    ressource:""},
+  {id:41,title:"Style Ref",section:"Par compétence",sub:"Midjourney : avancé",consigne:"Describe motif + description dans prompt + --sref.",outils:["Midjourney"],source:"Certifiante + Intermédiaire",niveau:"",profils:["Tous profils"],isNew:false,objectif:"",hasIA:true,format:"",duree:"",placement:"",
+    etapes:["Choisis une image de référence de style (illustration, photo, texture).","Lance /describe sur cette image. Note les termes de style.","Rédige un nouveau prompt avec un sujet différent + les termes de style extraits.","Ajoute --sref [URL de l'image de référence] à ton prompt.","Compare : prompt seul vs prompt + --sref. Le style est-il mieux reproduit ?","Teste --sw (style weight) de 0 à 1000. Trouve le bon équilibre."],
+    tips:"--sw 250 (par défaut) est souvent trop fort et écrase le contenu du prompt. Essaie --sw 100 pour garder l'influence du style sans perdre le sujet.",
+    ressource:""},
+  {id:42,title:"Omni-Ref — Consistance personnage",section:"Par compétence",sub:"Midjourney : avancé",consigne:"Personnage consistant multi-environnements. Describe + --omniref.",outils:["Midjourney"],source:"Intermédiaire",niveau:"",profils:["Tous profils"],isNew:false,objectif:"",hasIA:true,format:"",duree:"",placement:"",
+    etapes:["Génère ou choisis un personnage (vue frontale, nette, fond uni).","Lance /describe pour extraire le vocabulaire du personnage.","Rédige un prompt avec un nouvel environnement (forêt, ville, bureau) + --omniref [URL du personnage].","Génère 4 environnements différents avec le même personnage.","Vérifie la consistance : visage, costume, proportions, palette. Note les dérives.","Livrable : 4 images du même personnage dans 4 environnements + analyse."],
+    tips:"Plus le personnage a des traits distinctifs (cicatrice, accessoire, couleur de cheveux marquée), plus l'--omniref le maintient fidèlement.",
+    ressource:""},
+  {id:43,title:"Character Ref — Méthode complète",section:"Par compétence",sub:"Midjourney : avancé",consigne:"Image frontale → variations subtiles → Describe → ajout contexte progressif.",outils:["Midjourney"],source:"Intermédiaire",niveau:"",profils:["Tous profils"],isNew:false,objectif:"",hasIA:true,format:"",duree:"",placement:"",
+    etapes:["Génère un personnage en vue frontale, fond blanc, éclairage neutre.","Applique Vary Subtle 2 ou 3 fois pour affiner les détails (visage, costume).","Lance /describe sur la version finale. Extrais le vocabulaire du personnage.","Génère le personnage dans un contexte simple (assis, marchant) avec --cref.","Augmente progressivement la complexité du contexte (action, décor, interaction).","Note à quel moment le personnage commence à dériver. C'est ta limite --cref."],
+    tips:"Le --cref maintient le visage, pas le costume. Si le costume dérive, ajoute une description vestimentaire précise dans le prompt.",
+    ressource:""},
+  {id:44,title:"Seed / Tile / Retexture / Edit avancé",section:"Par compétence",sub:"Midjourney : avancé",consigne:"Reproductibilité --seed, motifs --tile, retexture matière, modification ciblée.",outils:["Midjourney"],source:"Intermédiaire",niveau:"",profils:["Tous profils"],isNew:false,objectif:"",hasIA:true,format:"",duree:"",placement:"",
+    etapes:["Génère une image. Récupère le seed (réaction ✉️ ou commande).","Relance le même prompt + --seed [valeur]. Le résultat est-il identique ?","Teste --tile : génère un motif répétable (texture bois, marbre, tissu).","Vérifie le tiling en dupliquant l'image dans Photoshop (2x2). La jointure est-elle invisible ?","Teste Edit : sélectionne une zone de l'image, décris le remplacement.","Teste Retexture : applique une nouvelle matière à un objet existant."],
+    tips:"Le --seed ne garantit pas un résultat identique si tu changes le moindre mot du prompt. Il stabilise seulement l'aléatoire initial.",
+    ressource:""},
+  // Adobe
+  {id:45,title:"Remplissage génératif — Chipolatas → Merguez",section:"Par compétence",sub:"Adobe Firefly + Photoshop",consigne:"Remplacer saucisses par merguez grillées via remplissage génératif.",outils:["Photoshop"],source:"Certifiante Jour 1",niveau:"",profils:["Tous profils"],isNew:false,objectif:"",hasIA:true,format:"",duree:"",placement:"",
+    etapes:["Ouvre l'image de chipolatas dans Photoshop.","Sélectionne les chipolatas avec l'outil de sélection (lasso, baguette magique, ou sélection par sujet).","Remplissage génératif : tape « grilled merguez sausages, charred marks » dans le prompt.","Évalue le résultat : taille, texture, grillage, cohérence avec le reste de l'image.","Si nécessaire, relance avec un prompt affiné ou retouche au tampon.","Livrable : image avant/après."],
+    tips:"Le remplissage génératif de Photoshop fonctionne mieux avec une sélection légèrement plus large que l'objet à remplacer. Déborde de 10 à 15 pixels.",
+    ressource:""},
+  {id:46,title:"Générer un croquis Firefly",section:"Par compétence",sub:"Adobe Firefly + Photoshop",consigne:"Croquis via modèles Firefly. Explorer génération, édition, pictos, boards.",outils:["Adobe Firefly"],source:"Certifiante Jour 1",niveau:"",profils:["Tous profils"],isNew:false,objectif:"",hasIA:true,format:"",duree:"",placement:"",
+    etapes:["Ouvre Adobe Firefly (app web ou intégré à Creative Cloud).","Teste la génération d'image : décris un croquis architectural ou un rough publicitaire.","Explore les options de style : sketch, wireframe, hand-drawn.","Teste la génération de pictogrammes : icônes simples, flat design.","Teste les boards : grille de visuels d'ambiance.","Évalue : où Firefly excelle-t-il par rapport à Midjourney ? Où est-il limité ?"],
+    tips:"Firefly excelle pour les rough rapides et les pictos. Pour la qualité photographique ou le style artistique poussé, Midjourney reste supérieur.",
+    ressource:""},
+  {id:47,title:"Neural Filters",section:"Par compétence",sub:"Adobe Firefly + Photoshop",consigne:"Portrait intelligent + profondeur de champ IA.",outils:["Photoshop"],source:"Intermédiaire",niveau:"",profils:["Tous profils"],isNew:false,objectif:"",hasIA:true,format:"",duree:"",placement:"",
+    etapes:["Ouvre un portrait dans Photoshop.","Menu Filtres > Neural Filters. Active « Portrait intelligent ».","Teste les curseurs : expression, âge, direction du regard, lumière.","Active « Profondeur de champ ». Ajuste le point de focus et l'intensité du flou.","Compare avant/après. Les modifications sont-elles crédibles ?","Note les limites : à quel moment les Neural Filters produisent des artefacts."],
+    tips:"Les Neural Filters fonctionnent bien sur des portraits bien éclairés, de face ou 3/4. Sur des profils ou des contre-jours, les résultats dérivent.",
+    ressource:""},
+  // Workflow
+  {id:48,title:"Cas complet — Tasses rouges + grains",section:"Par compétence",sub:"Workflow complet",consigne:"Brief → ChatGPT → Midjourney → Photoshop/Nano Banana → Livrable.",outils:["ChatGPT","Midjourney","Photoshop","Nano Banana"],source:"Certifiante Jour 1",niveau:"",profils:["Tous profils"],isNew:false,objectif:"",hasIA:true,format:"",duree:"",placement:"",
+    etapes:["Brief : packaging café, grains torréfiés, tasses roses, fond rouge.","ChatGPT : structure le brief avec R.O.C.K.S.T.A.R., génère le prompt Midjourney.","Midjourney : génère 4 variantes. Sélectionne. Itère si nécessaire.","Nano Banana : retouche ciblée (correction de détails, ajustements).","Photoshop : finalisation (recadrage, colorimétrie, préparation au format).","Livrable : visuel final HD + document retraçant chaque étape du workflow."],
+    tips:"Documente chaque étape (screenshot + prompt). Ce document devient ta fiche workflow réutilisable pour le prochain projet similaire.",
+    ressource:""},
+  {id:49,title:"Workflow personnel",section:"Par compétence",sub:"Workflow complet",consigne:"Formaliser son workflow IA : étapes, outils, points de décision.",outils:["Tous outils"],source:"Intermédiaire",niveau:"",profils:["Tous profils"],isNew:false,objectif:"",hasIA:true,format:"",duree:"",placement:"",
+    etapes:["Liste les 5 derniers projets créatifs que tu as réalisés.","Pour chaque projet, retrace les étapes : brief, recherche, génération, retouche, livraison.","Identifie les outils IA que tu as intégrés (ou que tu aurais pu intégrer) à chaque étape.","Dessine ton workflow type sur papier : étapes, outils, points de décision (go/no-go).","Identifie les goulots d'étranglement : où perds-tu le plus de temps ?","Livrable : schéma de workflow personnel + 3 optimisations identifiées."],
+    tips:"Le workflow n'est pas linéaire. Les retours en arrière (itérations) font partie du processus. Intègre-les dans ton schéma, ne les cache pas.",
+    ressource:""},
+  {id:50,title:"Upscale",section:"Par compétence",sub:"Workflow complet",consigne:"Augmenter définition. Curseur créativité (-10 à +10).",outils:["Magnific","Freepik","Leonardo","Photoshop"],source:"Certifiante Jour 1",niveau:"",profils:["Tous profils"],isNew:false,objectif:"",hasIA:true,format:"",duree:"",placement:"",
+    etapes:["Prends un visuel Midjourney en résolution standard (1024x1024).","Uploade dans un upscaler IA (Magnific, Freepik, ou Leonardo).","Teste le curseur créativité à 0 (fidèle) puis à +5 (interprétation). Compare.","Zoome à 200 % : les détails ajoutés sont-ils crédibles ou artificiels ?","Teste un upscale x4 : la qualité tient-elle pour un usage print A3 ?","Livrable : comparatif 3 niveaux de créativité + recommandation."],
+    tips:"Créativité à 0 = net mais parfois lisse. Créativité à +5 = détails ajoutés, parfois inventés. Pour du packshot, reste à 0. Pour de l'éditorial, monte à +3.",
+    ressource:""},
+  {id:51,title:"Nano Banana retouche",section:"Par compétence",sub:"Workflow complet",consigne:"Prompter en bridant avec Nano Banana, puis retoucher avec Firefly.",outils:["Nano Banana","Adobe Firefly"],source:"Certifiante Jour 1",niveau:"",profils:["Tous profils"],isNew:false,objectif:"",hasIA:true,format:"",duree:"",placement:"",
+    etapes:["Choisis un visuel à retoucher (résultat MJ ou photo réelle).","Ouvre dans Nano Banana. Identifie les zones à corriger.","Retouche ciblée : efface, remplace, ajuste les zones problématiques.","Exporte. Ouvre dans Adobe Firefly pour les finitions (texture, lumière).","Compare le résultat avant/après. La retouche est-elle invisible ?","Livrable : visuel retouché + capture des étapes."],
+    tips:"Nano Banana excelle pour les corrections locales (un doigt en trop, un reflet parasite). Firefly complète pour les ajustements d'ambiance globale.",
+    ressource:""},
+  // C. AVANCÉ
+  {id:52,title:"Série 5 visuels cohérents — Instagram food",section:"Avancé",sub:"Cohérence de campagne",consigne:"Marque de granola, 5 visuels (3 carrés + 2 stories). Prompt « socle » fixe + sujet variable. --sref sur premier visuel validé.",outils:["Midjourney","Nano Banana","ChatGPT"],source:"",niveau:"Intermédiaire",profils:["Tous profils"],isNew:true,objectif:"Cohérence = prompt socle. Séparer structure fixe du contenu variable.",hasIA:true,format:"",duree:"",placement:"",
+    etapes:["Définis la marque : granola bio, palette terre/miel, ambiance morning routine.","Avec ChatGPT, rédige un prompt « socle » : la partie fixe (style, lumière, palette, ambiance).","Génère le premier visuel (sujet : bol de granola, vue top-down). Valide. Note l'URL pour --sref.","Génère les 4 suivants en changeant uniquement le sujet (ingrédients, texture, lifestyle, flat lay) + --sref.","Ajuste les formats : 3 en --ar 1:1 (carrés), 2 en --ar 9:16 (stories).","Livrable : 5 visuels prêts à poster + le prompt socle documenté."],
+    tips:"Le prompt socle est ta charte IA de campagne. Documente-le. Il remplace la planche de style pour la production IA.",
+    ressource:""},
+  {id:53,title:"Déclinaison multi-supports",section:"Avancé",sub:"Cohérence de campagne",consigne:"Packshot → 4 formats : détouré, flat lay, bannière 16:9, story 9:16. Même DA.",outils:["Midjourney","Photoshop","Adobe Express","Nano Banana","ChatGPT"],source:"",niveau:"Intermédiaire",profils:["Graphistes","DA","Chargés de com"],isNew:true,objectif:"Adaptabilité d'un visuel source à plusieurs supports.",hasIA:true,format:"",duree:"",placement:"",
+    etapes:["Génère un packshot de produit dans Midjourney (vue 3/4, fond neutre).","Déclinaison 1 : détoure le produit (Photoshop ou Nano Banana).","Déclinaison 2 : mets le produit en flat lay (prompt MJ avec --ar 1:1, top-down view).","Déclinaison 3 : crée une bannière 16:9 (pan ou nouveau prompt avec le produit en contexte).","Déclinaison 4 : crée une story 9:16 (format vertical, lifestyle, texte overlay).","Livrable : 4 formats du même produit, DA cohérente."],
+    tips:"Le détouré est la brique de base. Génère-le en premier et en haute qualité. Toutes les déclinaisons en dépendent.",
+    ressource:""},
+  {id:54,title:"Additive Prompting — Prompt modulaire",section:"Avancé",sub:"Cohérence de campagne",consigne:"Tableau ChatGPT : Composition, Angle, Style, Sujet, Texture, Palette, Lumière, Émotion. 10 lignes. Exporter en prompts MJ.",outils:["ChatGPT","Midjourney"],source:"",niveau:"Avancé",profils:["Tous profils"],isNew:true,objectif:"Industrialiser la création sans perdre en qualité.",hasIA:true,format:"",duree:"",placement:"",
+    etapes:["Ouvre ChatGPT. Crée un tableau à 8 colonnes : Composition, Angle, Style, Sujet, Texture, Palette, Lumière, Émotion.","Remplis 10 lignes en variant chaque paramètre de façon intentionnelle.","Demande à ChatGPT de transformer chaque ligne en prompt Midjourney.","Génère les 10 images dans Midjourney.","Évalue la cohérence de la série : les variations sont-elles contrôlées ou aléatoires ?","Identifie les colonnes qui ont le plus d'impact sur le résultat final."],
+    tips:"La colonne « Émotion » est souvent la plus négligée et la plus impactante. Un même sujet avec « serene » vs « dramatic » donne deux images radicalement différentes.",
+    ressource:""},
+  // Vidéo IA
+  {id:55,title:"Image to Video — Animer un packshot",section:"Avancé",sub:"Vidéo IA",consigne:"Packshot statique → vidéo 4s (rotation, vapeur, éclat). Comparer 2 modèles.",outils:["Firefly vidéo","Runway","Pika","Veo"],source:"",niveau:"Débutant",profils:["Tous profils"],isNew:true,objectif:"Chaîne image → vidéo. Forces et limites par modèle.",hasIA:true,format:"",duree:"",placement:"",
+    etapes:["Prends un packshot statique (résultat MJ ou photo).","Uploade dans un premier modèle (Runway ou Pika). Prompt : « slow rotation, steam rising, light flare ».","Uploade dans un second modèle. Même prompt.","Compare : fidélité au packshot source, fluidité du mouvement, artefacts.","Note les forces de chaque modèle (Runway : mouvement fluide / Pika : effets de particules).","Livrable : 2 vidéos 4s + tableau comparatif."],
+    tips:"Le mouvement le plus sûr en vidéo IA : un zoom lent + particules (vapeur, poussière, éclat). Les rotations complexes créent des distorsions.",
+    ressource:""},
+  {id:56,title:"Teaser produit — 3 plans",section:"Avancé",sub:"Vidéo IA",consigne:"Teaser 12s : gros plan texture (2s) + recul packshot (6s) + logo baseline (4s). Montage.",outils:["Midjourney","Firefly vidéo","Runway","CapCut"],source:"",niveau:"Intermédiaire",profils:["DA","Chargés de com","Graphistes"],isNew:true,objectif:"Penser en séquence vidéo. Intégrer le montage au workflow.",hasIA:true,format:"",duree:"",placement:"",
+    etapes:["Plan 1 : génère un gros plan texture du produit (MJ, macro, shallow depth of field). Anime en vidéo 2s (zoom lent arrière).","Plan 2 : génère un packshot en contexte (MJ). Anime en vidéo 6s (mouvement lent, lumière changeante).","Plan 3 : crée un écran titre avec logo + baseline (Photoshop ou Canva). Anime en vidéo 4s (fade in).","Monte les 3 plans dans CapCut. Ajoute une transition douce entre chaque plan.","Ajoute une musique libre de droits. Ajuste le rythme.","Livrable : teaser 12s exporté en MP4."],
+    tips:"Le rythme d'un teaser produit : lent au début (intrigue), stable au milieu (révélation), pause à la fin (mémorisation logo). Ne mets pas de musique rapide.",
+    ressource:""},
+  {id:57,title:"Storyboard IA",section:"Avancé",sub:"Vidéo IA",consigne:"Script 6 plans (ChatGPT) → 1 image par plan (MJ) → planche storyboard 2x3.",outils:["ChatGPT","Midjourney","Photoshop"],source:"",niveau:"Intermédiaire",profils:["DA","Réalisateurs"],isNew:true,objectif:"Articuler LLM + image générative en pré-production.",hasIA:true,format:"",duree:"",placement:"",
+    etapes:["Avec ChatGPT, écris un script de 6 plans (format : numéro de plan, cadrage, action, dialogue/son).","Traduis chaque plan en prompt Midjourney (un prompt par plan).","Génère les 6 images. Sélectionne la meilleure version pour chaque plan.","Assemble en planche storyboard 2x3 dans Photoshop.","Ajoute sous chaque case : numéro, cadrage, action, durée estimée.","Livrable : planche storyboard A3 prête pour la pré-production."],
+    tips:"Le storyboard IA ne remplace pas le storyboard dessiné à la main pour les mouvements de caméra complexes. Il excelle pour fixer les ambiances et les cadrages.",
+    ressource:""},
+  // Itération client
+  {id:58,title:"Retour client — Change le fond, garde le produit",section:"Avancé",sub:"Itération client",consigne:"Visuel validé → client demande ambiance Noël. Garder le produit intact au premier plan.",outils:["Midjourney","Photoshop","Nano Banana"],source:"",niveau:"Intermédiaire",profils:["Tous profils"],isNew:true,objectif:"Modifier l'environnement sans toucher au sujet. Edit/Inpainting.",hasIA:true,format:"",duree:"",placement:"",
+    etapes:["Prends un visuel validé avec un produit au premier plan.","Détoure le produit dans Photoshop. Sauvegarde séparément.","Avec Midjourney (Edit) ou Photoshop (remplissage génératif), remplace le fond par une ambiance Noël.","Réintègre le produit détouré sur le nouveau fond.","Harmonise : ombres, reflets, colorimétrie. Le produit doit sembler naturel dans le nouveau décor.","Livrable : version originale + version Noël, produit identique."],
+    tips:"Le client veut « ambiance Noël », pas « sapin et boules rouges ». Propose une interprétation subtile : lumière chaude, bokeh doré, touche de givre. Plus chic, moins cliché.",
+    ressource:""},
+  {id:59,title:"Retour client — Moins saturé, plus premium",section:"Avancé",sub:"Itération client",consigne:"Reprendre visuel food « trop criard » : désaturation, grain film, palette muted. Défendre le choix.",outils:["Photoshop"],source:"",niveau:"Intermédiaire",profils:["DA","Graphistes","Photographes"],isNew:true,objectif:"Itérer sur rendu IA sans regénérer. Argumentaire DA.",hasIA:true,format:"",duree:"",placement:"",
+    etapes:["Ouvre le visuel « trop criard » dans Photoshop.","Désature globalement de 20 à 30 % (Teinte/Saturation).","Applique une LUT film (Kodak, Fuji) via Camera Raw ou calque de réglage.","Ajoute un grain subtil (Filtre > Bruit > 2 à 4 %).","Compare avant/après. Le visuel est-il plus premium ? Moins générique ?","Rédige l'argumentaire DA en 5 lignes : pourquoi cette direction est plus adaptée à la cible."],
+    tips:"« Premium » en DA food = moins de saturation, plus de texture, lumière naturelle. Le visuel IA brut est souvent trop « propre » pour le premium. Le grain et la LUT ajoutent de l'humanité.",
+    ressource:""},
+  {id:60,title:"Reverse engineering — Reproduire un concurrent",section:"Avancé",sub:"Itération client",consigne:"Visuel concurrent → Describe + déconstruction → prompt inspiré (pas copié) → 3 variantes + argumentaire.",outils:["Midjourney","ChatGPT"],source:"",niveau:"Avancé",profils:["DA","Graphistes","Chargés de com"],isNew:true,objectif:"Analyse visuelle, transposition créative, cadre juridique.",hasIA:true,format:"",duree:"",placement:"",
+    etapes:["Choisis un visuel concurrent que le client admire.","Lance /describe dans Midjourney. Extrais les termes de style, composition, ambiance.","Avec ChatGPT, déconstruis le visuel : qu'est-ce qui fonctionne et pourquoi ?","Rédige 3 prompts inspirés (pas copiés) : garde l'esprit, change le sujet et les détails.","Génère les 3 variantes. Elles doivent être reconnaissables comme « même famille » sans être des copies.","Rédige l'argumentaire : pourquoi tes variantes s'inspirent sans copier (cadre juridique)."],
+    tips:"La ligne entre inspiration et copie : si tu retires le logo concurrent et que le visuel ressemble encore au sien, tu as copié. Si ton visuel a sa propre identité, tu t'es inspiré.",
+    ressource:""},
+  // Charte
+  {id:61,title:"Style Guide IA — Brand Prompt Guide",section:"Avancé",sub:"Charte graphique et brand",consigne:"Glossaire 15 mots-clés d'univers visuel pour une marque. Tester isolément puis en combinaison.",outils:["Midjourney","ChatGPT"],source:"",niveau:"Avancé",profils:["DA","Graphistes","Chargés de com"],isNew:true,objectif:"Pont entre charte graphique traditionnelle et prompt IA.",hasIA:true,format:"",duree:"",placement:"",
+    etapes:["Choisis une marque (réelle ou fictive). Identifie son positionnement visuel.","Avec ChatGPT, génère un glossaire de 15 mots-clés visuels (matières, lumières, ambiances, couleurs, textures).","Teste chaque mot-clé isolément dans Midjourney (1 image par mot-clé).","Teste des combinaisons de 3 mots-clés. Lesquelles donnent le résultat le plus cohérent avec la marque ?","Élimine les mots-clés qui ne fonctionnent pas en prompt. Garde les 10 meilleurs.","Livrable : Brand Prompt Guide (10 mots-clés testés + images de référence)."],
+    tips:"Le Brand Prompt Guide est le document qui manque à 90 % des chartes graphiques en 2026. C'est toi qui l'inventes pour ton client.",
+    ressource:""},
+  {id:62,title:"Adaptation charte existante",section:"Avancé",sub:"Charte graphique et brand",consigne:"Charte graphique existante → 3 visuels IA conformes. Validation par le binôme.",outils:["Midjourney","Photoshop"],source:"",niveau:"Intermédiaire",profils:["DA","Graphistes"],isNew:true,objectif:"Confronter l'IA aux contraintes d'une charte. Identifier les limites.",hasIA:true,format:"",duree:"",placement:"",
+    etapes:["Récupère une charte graphique existante (la tienne ou celle d'un exercice).","Identifie les éléments transposables en prompt : palette, style photographique, ambiance, typographie de référence.","Rédige 3 prompts Midjourney conformes à la charte.","Génère les 3 visuels. Évalue : respectent-ils la charte ? Où l'IA dévie-t-elle ?","Corrige dans Photoshop (palette, recadrage, ajout d'éléments conformes).","Fais valider par ton binôme. Livrable : 3 visuels conformes + liste des limites identifiées."],
+    tips:"L'IA ne respecte jamais une charte à 100 %. Les éléments les mieux reproduits : palette et ambiance. Les moins bien : typographie et mise en page précise.",
+    ressource:""},
+  // Texture
+  {id:63,title:"Bibliothèque de matières",section:"Avancé",sub:"Texture, pattern, print",consigne:"6 textures tileable (bois, marbre, lin, béton, céramique, cuir). Vérifier répétition sur mockup.",outils:["Midjourney","Photoshop"],source:"",niveau:"Débutant",profils:["Graphistes","DA packaging","Architectes"],isNew:true,objectif:"Bibliothèque réutilisable. Maîtriser --tile en production.",hasIA:true,format:"",duree:"",placement:"",
+    etapes:["Liste 6 matières : bois, marbre, lin, béton, céramique, cuir.","Pour chaque matière, rédige un prompt : « seamless texture, [matière], close-up, flat lighting --tile ».","Génère les 6 textures dans Midjourney.","Vérifie le tiling : duplique chaque texture en grille 2x2 dans Photoshop. La jointure est-elle invisible ?","Corrige les jointures visibles (tampon, symétrie, lissage).","Livrable : bibliothèque de 6 textures tileable, prêtes à appliquer sur mockup."],
+    tips:"Ajoute « even lighting, no shadows, no perspective » pour obtenir des textures vraiment plates et exploitables en production.",
+    ressource:""},
+  {id:64,title:"Mockup packaging",section:"Avancé",sub:"Texture, pattern, print",consigne:"Face avant packaging → mockup 3D (boîte, sachet). 2 mises en scène : studio blanc + in situ.",outils:["Midjourney","Photoshop","Nano Banana"],source:"",niveau:"Intermédiaire",profils:["DA packaging","Graphistes"],isNew:true,objectif:"Chaîner génération + intégration sur support.",hasIA:true,format:"",duree:"",placement:"",
+    etapes:["Crée ou récupère la face avant de ton packaging (flat design, illustration, ou photo).","Avec Midjourney, génère un mockup 3D du packaging (« product packaging mockup, [type], studio white background »).","Intègre ta face avant sur le mockup dans Photoshop (perspective, déformation).","Génère une mise en scène in situ (« [produit] on kitchen shelf, natural light, lifestyle »).","Intègre le packaging sur la scène in situ. Harmonise lumière et ombres.","Livrable : 2 visuels (studio + in situ)."],
+    tips:"Pour l'intégration perspective sur mockup 3D : Édition > Transformation > Perspective dans Photoshop. Aligne les points de fuite.",
+    ressource:""},
+  {id:65,title:"Prépa print — De l'IA au fichier HD",section:"Avancé",sub:"Texture, pattern, print",consigne:"Visuel 1024x1024 → upscale, correction CMJN, 300 dpi A3. Repérer artefacts IA à l'impression.",outils:["Magnific","Photoshop"],source:"",niveau:"Intermédiaire",profils:["DA","Graphistes","Photographes"],isNew:true,objectif:"Exigences print vs écran. Réflexe qualité production.",hasIA:true,format:"",duree:"",placement:"",
+    etapes:["Prends un visuel MJ (1024x1024, 72 dpi).","Upscale x4 avec Magnific (créativité à 0 pour du print).","Ouvre dans Photoshop. Convertis en CMJN (Édition > Convertir en profil > Fogra39).","Vérifie les couleurs : certaines teintes RVB (néons, bleus vifs) meurent en CMJN. Ajuste.","Redimensionne en 300 dpi, format A3. Zoome à 100 % : repère les artefacts IA (textures lisses, détails inventés).","Livrable : fichier CMJN 300 dpi A3, prêt pour l'imprimeur."],
+    tips:"Les artefacts IA les plus fréquents en print : textures « plastique » sur la peau, détails trop réguliers (pas de grain), et textes illisibles. Vérifie toujours à 100 %.",
+    ressource:""},
+  // Posture pro
+  {id:66,title:"Simulation client — Jeu de rôle IA",section:"Avancé",sub:"Posture pro et juridique",consigne:"Binômes. Présenter un visuel IA au « client » qui pose les questions pièges. Débrief collectif.",outils:[],source:"",niveau:"Débutant",profils:["Tous profils"],isNew:true,objectif:"Posture pro face au client. Assumer l'IA sans s'excuser.",hasIA:false,format:"",duree:"",placement:"",
+    etapes:["Forme les binômes. L'un est le créatif, l'autre le client.","Le créatif choisit un visuel produit en formation et prépare sa présentation (2 min de préparation).","Le créatif présente le visuel au « client » (2 min).","Le « client » pose les questions pièges : « C'est fait avec l'IA ? », « N'importe qui aurait pu le faire ? », « On a les droits ? »","Le créatif répond. Pas le droit de s'excuser ni de minimiser.","Inversez les rôles. Débrief collectif : quelles réponses ont fonctionné ?"],
+    tips:"La réponse la plus solide à « C'est fait avec de l'IA ? » : « Oui, et c'est mon expertise de DA qui fait que ce visuel fonctionne. L'outil ne choisit ni le cadrage, ni la lumière, ni la palette. »",
+    ressource:""},
+  {id:67,title:"Étude de cas juridique — Prompt problématique",section:"Avancé",sub:"Posture pro et juridique",consigne:"3 prompts qui posent problème (artiste vivant, produit concurrent, visage non libéré). Identifier le risque, reformuler.",outils:["ChatGPT","Midjourney"],source:"",niveau:"Débutant",profils:["Tous profils"],isNew:true,objectif:"Les 3 zones rouges du prompt en production.",hasIA:true,format:"",duree:"",placement:"",
+    etapes:["Prompt 1 : cite le nom d'un artiste vivant (photographe, illustrateur). Quel est le risque juridique ?","Prompt 2 : décrit un produit concurrent reconnaissable (forme, couleur, logo). Quel est le risque ?","Prompt 3 : génère un visage réaliste sans mention de droits à l'image. Quel est le risque ?","Pour chaque prompt, identifie le type de risque : droit d'auteur, droit des marques, droit à l'image.","Reformule chaque prompt pour éviter le risque tout en gardant l'intention créative.","Livrable : 3 cas + 3 reformulations + la règle à retenir."],
+    tips:"Les 3 zones rouges : 1) ne jamais nommer un artiste vivant, 2) ne jamais reproduire un produit concurrent identifiable, 3) ne jamais diffuser un visage IA réaliste sans mention.",
+    ressource:""},
+  // Défis
+  {id:68,title:"Défi 3 mots",section:"Avancé",sub:"Défis et gamification",consigne:"3 mots au hasard, 10 min, meilleur visuel possible. Vote collectif.",outils:["Midjourney"],source:"",niveau:"Débutant",profils:["Tous profils"],isNew:true,objectif:"Créativité sous contrainte.",hasIA:true,format:"",duree:"",placement:"",
+    etapes:["Le formateur tire 3 mots au hasard (dés, application, pioche dans un dictionnaire).","Chrono : 10 minutes. Génère le meilleur visuel possible qui intègre les 3 mots.","Tu as le droit à autant de générations et d'itérations que tu veux dans le temps imparti.","À la fin du chrono, chacun montre son meilleur résultat.","Vote collectif : quel visuel est le plus réussi ? Discussion sur les stratégies.","Le gagnant explique son approche : a-t-il pris les mots au pied de la lettre ou de façon métaphorique ?"],
+    tips:"La stratégie gagnante : ne cherche pas à combiner les 3 mots littéralement. Trouve le concept qui les relie et prompte ce concept.",
+    ressource:""},
+  {id:69,title:"Blind test DA — Deviner le prompt",section:"Avancé",sub:"Défis et gamification",consigne:"5 visuels IA montrés. Deviner le prompt. Scoring par élément retrouvé.",outils:["Midjourney"],source:"",niveau:"Débutant",profils:["Tous profils"],isNew:true,objectif:"Analyse visuelle bidirectionnelle prompt ↔ image.",hasIA:true,format:"",duree:"",placement:"",
+    etapes:["Le formateur montre 5 visuels IA (sans le prompt).","Pour chaque visuel, rédige le prompt que tu penses avoir été écrit (sujet, style, lumière, cadrage).","Le formateur révèle le prompt original. Compare avec le tien.","Scoring : 1 point par élément retrouvé (sujet, style, technique, émotion, rendu).","Total des points. Discussion : quels éléments visuels sont les plus « lisibles » dans une image IA ?","Le gagnant a l'œil le plus affûté. Les autres ont identifié leurs angles morts."],
+    tips:"L'exercice inverse de la génération : lire une image pour en extraire les paramètres. C'est la compétence la plus utile en DA face à l'IA.",
+    ressource:""},
+  {id:70,title:"Speed round — 5 briefs en 30 min",section:"Avancé",sub:"Défis et gamification",consigne:"5 mini-briefs, 6 min chacun. Chrono strict.",outils:["Midjourney","ChatGPT"],source:"",niveau:"Intermédiaire",profils:["Tous profils"],isNew:true,objectif:"Rapidité d'exécution. Pression production réelle.",hasIA:true,format:"",duree:"",placement:"",
+    etapes:["Le formateur distribue 5 mini-briefs (1 phrase chacun).","Chrono : 6 min par brief. Génère le meilleur visuel possible.","Brief 1 → 6 min → STOP. Brief 2 → 6 min → STOP. Etc.","À la fin des 30 min, chacun montre ses 5 résultats.","Auto-évaluation : sur quels briefs as-tu été efficace ? Sur lesquels as-tu pataugé ?","Discussion : quelles stratégies pour aller plus vite sans perdre en qualité ?"],
+    tips:"En production réelle, tu as rarement plus de 10 min par visuel. L'efficacité se construit ici : un bon prompt du premier coup vaut 10 itérations.",
+    ressource:""},
+  {id:71,title:"A/B test créatif",section:"Avancé",sub:"Défis et gamification",consigne:"Même brief, 2 binômes. Présentation croisée 2 min. Vote. Le perdant argumente.",outils:["Midjourney","ChatGPT","Photoshop"],source:"",niveau:"Intermédiaire",profils:["Tous profils"],isNew:true,objectif:"Défendre une DA. Accepter le feedback.",hasIA:true,format:"",duree:"",placement:"",
+    etapes:["Même brief distribué à 2 binômes.","Chaque binôme produit son visuel (15 à 20 min).","Présentation croisée : 2 min par binôme pour défendre son choix créatif.","Vote du groupe : quel visuel répond mieux au brief ?","Le binôme « perdant » argumente : pourquoi son choix est valide malgré le vote.","Discussion : le vote reflète-t-il la qualité DA ou la préférence personnelle ?"],
+    tips:"Perdre un A/B test n'est pas un échec. C'est un entraînement à la défense d'une DA face à un client qui ne choisit pas ta proposition.",
+    ressource:""},
+  // D. SANS IA
+  {id:72,title:"#01 Concevoir une campagne Instagram — sans IA",section:"Sans IA",sub:"Se ré-approprier son expertise",consigne:"Marque de miel artisanal, compte Instagram. 6 posts sur papier : sujet, format, message, ton, palette, type de visuel. Présentation orale 3 min.",outils:[],source:"",niveau:"",profils:["Tous profils"],isNew:false,objectif:"La stratégie créative précède l'outil. Le brief clair donne des visuels 3x plus pertinents en IA.",hasIA:false,format:"Binôme. Papier, feutres, post-its.",duree:"25 min + 3 min/binôme",placement:"Avant la session Midjourney",
+    etapes:["Lis le brief : marque de miel artisanal, cible urbaine 25-40 ans, ton chaleureux.","En binôme, brainstorme sur les 6 posts : 2 produit, 2 valeurs (apiculteur, terroir), 1 engagement, 1 coulisses.","Pour chaque post : note le format (carrousel, reel, post unique), le message clé, la palette, le type de visuel (photo, illustration, texte).","Dessine un rough rapide de chaque post sur papier (pas de perfection, juste l'intention).","Prépare ta présentation orale : 3 min chrono, défends la logique éditoriale.","Présente. Feedback du groupe."],
+    tips:"Fais cet exercice AVANT de toucher à Midjourney. Les stagiaires qui planifient leur campagne sur papier génèrent 3x moins d'images inutiles ensuite.",
+    ressource:""},
+  {id:73,title:"#02 Le brief en 1 minute",section:"Sans IA",sub:"Se ré-approprier son expertise",consigne:"Brief tiré au hasard. 5 min prépa, 60s chrono oral.",outils:[],source:"",niveau:"",profils:["Tous profils"],isNew:false,objectif:"Formuler une intention créative claire AVANT l'outil.",hasIA:false,format:"Individuel. Oral.",duree:"5 min prépa + 1 min pitch + 2 min debrief/stagiaire",placement:"Ice-breaker début de journée",
+    etapes:["Tire un brief au hasard (fourni par le formateur).","5 min de préparation. Structure ton pitch : contexte, intention créative, direction visuelle.","60 secondes chrono. Pitch oral, debout, face au groupe.","Le groupe note sur 3 critères : clarté, cohérence, envie.","Debrief : qu'est-ce qui a convaincu ? Qu'est-ce qui manquait ?","Bonus : traduis ton pitch en prompt Midjourney. Le résultat correspond-il ?"],
+    tips:"Si tu ne peux pas pitcher en 60 secondes, ton brief est flou. L'IA ne comprendra pas mieux que ton audience.",
+    ressource:""},
+  {id:74,title:"#03 Croquis rapide — 90 secondes",section:"Sans IA",sub:"Se ré-approprier son expertise",consigne:"Brief imposé (affiche festival jazz). 90s au feutre : composition, placement, zone texte.",outils:[],source:"",niveau:"",profils:["Tous profils"],isNew:false,objectif:"Rétablir le lien main / cerveau créatif. Le croquis est le meilleur brief pour l'IA.",hasIA:false,format:"Individuel. Papier A4, feutre noir.",duree:"90s + 30s explication/stagiaire",placement:"Juste avant le premier exercice Midjourney",
+    etapes:["Brief : affiche festival de jazz. Format portrait.","90 secondes chrono. Feutre noir, pas de couleur, pas de gomme.","Dessine : où va l'image ? Où va le texte ? Quelle est la composition ?","À la fin du chrono, tour de table : chaque stagiaire montre et explique en 30 secondes.","Discussion : le croquis contient-il assez d'information pour rédiger un prompt ?","Bonus : traduis ton croquis en paramètres de prompt (composition, cadrage, sujet, ambiance)."],
+    tips:"Le croquis n'a pas besoin d'être beau. Il doit être clair. Un rectangle pour l'image, un bloc pour le texte, une flèche pour la direction du regard : c'est suffisant.",
+    ressource:""},
+  {id:75,title:"#04 Moodboard papier — Découper, coller, défendre",section:"Sans IA",sub:"Se ré-approprier son expertise",consigne:"Magazines, ciseaux, colle, A3. Brief imposé (thé premium). 5 images max + 3 mots-clés + 1 phrase d'intention.",outils:[],source:"",niveau:"",profils:["Tous profils"],isNew:false,objectif:"Faire des choix, pas des accumulations. Le moodboard = outil de décision.",hasIA:false,format:"Binôme. Magazines, ciseaux, colle.",duree:"15 min + 3 min/binôme",placement:"Premier exercice de la journée",
+    etapes:["Brief : marque de thé premium. Cible : femmes 30-50 ans, CSP+.","Feuillette les magazines. Découpe 10 à 15 images qui t'inspirent.","Élimine : garde 5 images maximum. Chaque image restante doit justifier sa place.","Colle sur A3. Ajoute 3 mots-clés écrits à la main.","Écris 1 phrase d'intention créative (ex: « un moment suspendu entre luxe et simplicité »).","Présentation croisée avec l'autre binôme. Feedback."],
+    tips:"Le moodboard IA (Midjourney) donne 50 images en 10 min. Le moodboard papier force à choisir 5 images en 15 min. Le choix, c'est le métier du DA.",
+    ressource:""},
+  {id:76,title:"#05 Autopsie d'une pub",section:"Sans IA",sub:"Culture de l'image",consigne:"1 pub imprimée/binôme. Déconstruire : cadrage, lumière, palette, composition, émotion, cible.",outils:[],source:"",niveau:"",profils:["Tous profils"],isNew:false,objectif:"C.A.S.T.E.R. n'est pas une méthode IA, c'est une méthode de DA que l'IA lit.",hasIA:false,format:"Binôme. Pub imprimée, tableau blanc.",duree:"10 min + 3 min/binôme",placement:"En introduction à C.A.S.T.E.R.",
+    etapes:["Reçois 1 pub imprimée (fournie par le formateur).","Analyse en binôme : cadrage (plan large, moyen, serré), lumière (direction, qualité), palette (3 couleurs principales + couleur d'accent).","Identifie la composition (règle des tiers, symétrie, diagonale).","Identifie l'émotion visée et la cible.","Note le tout sur le tableau blanc.","Bonus : retraduis ton analyse en prompt C.A.S.T.E.R. La pub aurait-elle pu être générée par l'IA ?"],
+    tips:"Une pub qui fonctionne se déconstruit en 6 éléments (C.A.S.T.E.R.). Si tu n'arrives pas à l'analyser, c'est que le visuel est confus, pas que tu manques de compétence.",
+    ressource:""},
+  {id:77,title:"#06 Le jeu des 7 erreurs DA",section:"Sans IA",sub:"Culture de l'image",consigne:"5 visuels IA avec problèmes subtils. Identifier chaque problème.",outils:[],source:"",niveau:"",profils:["Tous profils"],isNew:false,objectif:"Œil critique face aux rendus IA. L'IA produit, le DA valide.",hasIA:false,format:"Individuel puis collectif. Visuels imprimés.",duree:"2 min/visuel + 10 min debrief",placement:"Après les premiers exercices Midjourney",
+    etapes:["Le formateur affiche 5 visuels IA contenant des erreurs subtiles.","Pour chaque visuel, identifie les problèmes : lumière incohérente, perspective cassée, texture irréaliste, doigts en trop, reflets impossibles.","Note chaque problème + ta préconisation : corrigeable en post-prod ou regénération obligatoire ?","Debrief collectif : quels problèmes personne n'avait vus ?","Discussion : un DA qui ne repère pas ces erreurs livre un travail amateur. L'IA produit, le DA valide.","Bonus : corrige 1 visuel dans Photoshop pour prouver que la correction est possible."],
+    tips:"Les erreurs les plus fréquentes des visuels IA : mains et doigts, texte illisible, ombres incohérentes, textures trop lisses, symétrie parfaite (irréaliste).",
+    ressource:""},
+  {id:78,title:"#07 Références croisées",section:"Sans IA",sub:"Culture de l'image",consigne:"1 campagne célèbre montrée. Deviner 3 références visuelles probables.",outils:[],source:"",niveau:"",profils:["Tous profils"],isNew:false,objectif:"Réflexe de référencement. Un créatif qui connaît ses références prompte 10x mieux.",hasIA:false,format:"Individuel. Papier.",duree:"8 min + 10 min tour de table",placement:"Avant la session Style Ref / --sref",
+    etapes:["Le formateur montre 1 campagne publicitaire célèbre.","Individuellement, identifie 3 références visuelles probables : courant artistique, photographe, époque, film, mouvement.","Écris 1 phrase par référence expliquant le lien.","Tour de table : chacun partage ses références. Des noms reviennent-ils ?","Discussion : comment ces références se traduisent-elles en termes de prompt ?","Le formateur révèle les références réelles (si connues). Compare avec les propositions du groupe."],
+    tips:"Un DA qui connaît 50 photographes, 20 courants artistiques et 10 époques graphiques a un vocabulaire de prompt 10x plus riche qu'un technicien IA.",
+    ressource:""},
+  {id:79,title:"#08 Jeu de rôle — « C'est fait avec de l'IA ? »",section:"Sans IA",sub:"Posture client",consigne:"Binômes. Questions pièges client. Inversion. Débrief.",outils:[],source:"",niveau:"",profils:["Tous profils"],isNew:false,objectif:"Réponses solides aux objections. Valoriser l'expertise DA comme filtre qualitatif.",hasIA:false,format:"Binôme. Oral.",duree:"5 min/rôle + 10 min debrief",placement:"Fin de journée, après la production",
+    etapes:["Forme les binômes.","Le créatif présente un visuel produit en formation (2 min).","Le « client » pose les questions pièges : « C'est fait avec de l'IA ? », « N'importe qui aurait pu le faire ? », « Pourquoi je vous paye ? », « On a les droits ? »","Le créatif répond sans s'excuser, sans minimiser l'IA.","Inversez les rôles.","Debrief collectif : quelles réponses ont convaincu ? Lesquelles étaient défensives ?"],
+    tips:"Les 3 réponses qui fonctionnent : 1) « Oui, l'IA est un de mes outils. » 2) « Mon expertise, c'est le choix, pas l'exécution. » 3) « Ce visuel fonctionne parce que j'ai fait 12 itérations informées, pas 1 prompt chanceux. »",
+    ressource:""},
+  {id:80,title:"#09 Le devis IA — Comment je facture ?",section:"Sans IA",sub:"Posture client",consigne:"Rédiger son devis sur papier. Choisir : au temps, à la valeur, au forfait.",outils:[],source:"",niveau:"",profils:["Tous profils"],isNew:false,objectif:"Passer de « je facture mon temps » à « je facture ma valeur créative ».",hasIA:false,format:"Individuel puis collectif. Papier.",duree:"10 min + 2 min/stagiaire + 10 min debrief",placement:"Exercice de clôture de formation",
+    etapes:["Cas : un client demande 3 visuels pour une campagne réseaux sociaux.","Rédige ton devis sur papier. Choisis ton modèle de facturation.","Option 1 : au temps passé. Combien d'heures ? Le prix s'effondre avec l'IA.","Option 2 : à la valeur. Quel est l'impact business de ces visuels pour le client ?","Option 3 : au forfait. Quel périmètre ? Combien d'itérations incluses ?","Défends ton prix devant le groupe. Le formateur négocie."],
+    tips:"Avec l'IA, facturer au temps est suicidaire. Facture la valeur : « 3 visuels qui augmentent votre taux de clic de 15 % » vaut plus que « 4 heures de travail ».",
+    ressource:""},
+  {id:81,title:"#10 Le mail de livraison",section:"Sans IA",sub:"Posture client",consigne:"Rédiger le mail client (10 lignes) : choix créatif, anticipation questions, suite proposée.",outils:[],source:"",niveau:"",profils:["Tous profils"],isNew:false,objectif:"Vendre son travail, pas juste le livrer.",hasIA:false,format:"Individuel puis binôme. Papier.",duree:"8 min + 5 min croisée",placement:"Après un exercice de production IA",
+    etapes:["Prends un visuel produit en formation.","Rédige le mail de livraison en 10 lignes maximum.","Structure : 1) rappel du brief, 2) choix créatif (angle, lumière, palette), 3) anticipation des questions, 4) suite proposée.","Relis : le client comprend-il pourquoi tu as fait ces choix ?","Lecture croisée en binôme. Feedback.","Livrable : mail prêt à envoyer."],
+    tips:"Un visuel sans explication est un fichier. Un visuel avec un mail de 10 lignes est une recommandation. La recommandation se facture, le fichier non.",
+    ressource:""},
+  {id:82,title:"#11 Le mur des 20",section:"Sans IA",sub:"Regard critique et sélection",consigne:"20 visuels IA affichés au mur. Éliminer 15, garder 5. Éliminer 3, garder 2. Défendre.",outils:[],source:"",niveau:"",profils:["Tous profils"],isNew:false,objectif:"Tuer ses darlings. Critères de sélection objectifs.",hasIA:false,format:"Binôme. Visuels imprimés, mur.",duree:"10 min + 3 min/binôme",placement:"Après génération massive",
+    etapes:["20 visuels IA (même brief) sont affichés au mur.","Tour 1 : élimine 15, garde 5. Critères : respect du brief, qualité technique, émotion.","Tour 2 : élimine 3, garde 2. Critère supplémentaire : exploitabilité en production.","Défends tes 2 choix devant le groupe (1 min).","Discussion : quels critères ont départagé les visuels « presque bons » des « bons » ?","Le formateur révèle ses propres choix. Les mêmes ? Différents ? Pourquoi ?"],
+    tips:"La capacité à éliminer est plus importante que la capacité à générer. L'IA génère 50 images en 10 min. Ton métier, c'est d'en choisir 1.",
+    ressource:""},
+  {id:83,title:"#12 Avant / Après DA",section:"Sans IA",sub:"Regard critique et sélection",consigne:"3 visuels IA « presque bons ». Fiche par visuel : 2 points forts, 3 problèmes, préconisation.",outils:[],source:"",niveau:"",profils:["Tous profils"],isNew:false,objectif:"Passer de « j'aime pas » à « voici le problème et ma solution ».",hasIA:false,format:"Individuel. Fiche pré-formatée.",duree:"5 min/visuel + 10 min debrief",placement:"Après contrôle et itérations MJ",
+    etapes:["Le formateur distribue 3 visuels IA « presque bons » (bons mais avec des défauts).","Pour chaque visuel, remplis la fiche : 2 points forts, 3 problèmes identifiés.","Pour chaque problème, note ta préconisation : quelle correction, quel outil, quelle méthode.","Debrief collectif : les problèmes identifiés sont-ils les mêmes ?","Discussion : un DA ne dit jamais « j'aime pas ». Il dit « voici le problème et ma solution ».","Bonus : corrige 1 des 3 visuels dans Photoshop. Le visuel est-il meilleur ?"],
+    tips:"Les 3 problèmes les plus fréquents des visuels IA en production : lumière incohérente, texture trop lisse, composition centrée (ennuyeuse).",
+    ressource:""},
+  {id:84,title:"#13 Le téléphone visuel",section:"Sans IA",sub:"Collaboration et communication",consigne:"A décrit un visuel. B dessine ce qu'il comprend. On compare.",outils:[],source:"",niveau:"",profils:["Tous profils"],isNew:false,objectif:"Précision du langage = qualité du résultat. Vrai entre humains, vrai avec l'IA.",hasIA:false,format:"Binôme. Oral + papier.",duree:"3 min/passage + 5 min debrief",placement:"Introduction à R.O.C.K.S.T.A.R. ou C.A.S.T.E.R.",
+    etapes:["A regarde un visuel (fourni par le formateur, caché de B).","A décrit le visuel à B en 1 minute. Pas le droit de montrer.","B dessine ce qu'il comprend en 2 minutes.","Comparez le dessin de B avec le visuel original.","Identifiez les termes ambigus : « moderne », « élégant », « dynamique » veulent dire quoi exactement ?","Discussion : si un humain ne comprend pas « élégant », l'IA non plus. La précision du langage fait la qualité du prompt."],
+    tips:"Les mots les plus ambigus en DA : moderne, élégant, dynamique, professionnel, original. Remplace-les toujours par des termes concrets (palette, cadrage, matière).",
+    ressource:""},
+  {id:85,title:"#14 La soutenance — 3 créations de la journée",section:"Sans IA",sub:"Collaboration et communication",consigne:"3 meilleures créations, 3 min chrono. Intention, parcours, ce qu'il changerait.",outils:[],source:"",niveau:"",profils:["Tous profils"],isNew:false,objectif:"Verbaliser son processus. Prendre du recul. Apprendre des autres.",hasIA:false,format:"Individuel. Oral.",duree:"3 min + 3 min questions/stagiaire",placement:"Clôture de journée",
+    etapes:["Sélectionne tes 3 meilleures créations de la journée.","Prépare ta soutenance (2 min de préparation).","Pour chaque création : quelle était ton intention ? Quel parcours (combien de tentatives, quels pivots) ? Que changerais-tu ?","Présente en 3 min chrono. Pas de justification, juste du récit de processus.","3 min de questions du groupe.","Note les feedbacks reçus. Ils nourrissent ta prochaine session."],
+    tips:"La soutenance entraîne une compétence cruciale : verbaliser son processus créatif. En rendez-vous client, c'est cette compétence qui fait la différence entre un exécutant et un directeur artistique.",
+    ressource:""},
+  {id:86,title:"#15 Le brief inversé",section:"Sans IA",sub:"Collaboration et communication",consigne:"Rédiger le brief structuré que le client n'a pas su formuler.",outils:[],source:"",niveau:"",profils:["Tous profils"],isNew:false,objectif:"Passer de « j'aime bien » à un brief actionnable.",hasIA:false,format:"Individuel puis binôme. Papier.",duree:"10 min + 5 min comparaison",placement:"Avant la session ChatGPT brief",
+    etapes:["Le formateur montre 3 images que le « client » dit aimer, sans autre explication.","Rédige le brief structuré que le client n'a pas su formuler : cible, ton, palette, émotion, cadrage, support.","Compare ton brief avec celui de ton binôme. Les mêmes images ont-elles produit le même brief ?","Les divergences = les zones d'ambiguïté. Ce sont les questions que tu dois poser au client.","Rédige la liste des 5 questions à poser au client pour lever les ambiguïtés.","Discussion : le brief inversé est le réflexe de questionnement client."],
+    tips:"Le client qui dit « j'aime bien ce style » ne sait pas ce qu'il aime dans l'image. Ton job : le lui dire. C'est ta valeur ajoutée de DA.",
+    ressource:""},
+  {id:87,title:"#16 IA ou pas IA ? — Le quiz visuel",section:"Sans IA",sub:"Éthique et discernement",consigne:"10 visuels : 5 réels, 5 IA. Vote par image. Score.",outils:[],source:"",niveau:"",profils:["Tous profils"],isNew:false,objectif:"Éveiller le regard critique. Transparence = choix professionnel.",hasIA:false,format:"Collectif. Visuels imprimés.",duree:"15 min quiz + 10 min discussion",placement:"Module acculturation",
+    etapes:["Le formateur affiche 10 visuels (5 photos réelles, 5 visuels IA).","Pour chaque visuel, vote : IA ou pas IA ?","Le formateur révèle les réponses. Calcule ton score.","Debrief : quels indices ont permis de distinguer (mains, textures, reflets, régularité) ?","Discussion : si un DA ne fait pas la différence, le public encore moins. Quelle responsabilité ?","Conclusion : la transparence sur l'IA est un choix professionnel, pas une obligation légale (pour l'instant)."],
+    tips:"En 2026, les visuels IA sont de plus en plus difficiles à distinguer. Les derniers indices fiables : les textures à très haute résolution et les reflets dans les yeux.",
+    ressource:""},
+  {id:88,title:"#17 Le cas épineux — Débat",section:"Sans IA",sub:"Éthique et discernement",consigne:"Photographe ayant recours à l'IA pour 80 % d'un shooting corporate. Même prix. Ne prévient pas. Acceptable ?",outils:[],source:"",niveau:"",profils:["Tous profils"],isNew:false,objectif:"Penser les enjeux sans simplifier. Construire sa posture pro.",hasIA:false,format:"Collectif. Oral.",duree:"5 min prépa + 6 min argumentation + 5 min débat",placement:"Après module juridique ou fin de journée",
+    etapes:["Le formateur expose le cas : un photographe corporate facture un shooting au tarif habituel. 80 % des images sont générées par IA. Il ne prévient pas le client.","2 équipes : POUR (« c'est son droit, le résultat compte ») et CONTRE (« c'est trompeur, le client paye pour de la photo »).","5 min de préparation par équipe. Construisez vos arguments.","3 min d'argumentation par équipe.","5 min de débat libre.","Le formateur ne tranche pas. Chacun construit sa propre posture."],
+    tips:"Il n'y a pas de bonne réponse à ce cas. Il y a des postures professionnelles. La tienne doit être cohérente, argumentée, et défendable devant un client.",
+    ressource:""},
+  // E. LLM PRO — R.O.C.K.S.T.A.R. cas business
+  {id:89,title:"R.O.C.K.S.T.A.R. — Rédiger une recommandation client",section:"IA pour les pros",sub:"R.O.C.K.S.T.A.R. : cas business",consigne:"Structurer une recommandation stratégique pour un client à partir d'un brief flou, en utilisant la méthode R.O.C.K.S.T.A.R.",outils:["ChatGPT","Claude"],source:"IA pour les pros",niveau:"Débutant",profils:["Consultants","Marketeurs"],isNew:true,objectif:"Passer d'un brief verbal à un document structuré en 15 min au lieu de 2h.",hasIA:true,format:"",duree:"",placement:"",
+    etapes:["Lis le brief flou fourni par le formateur (3 lignes, pas de chiffres, pas de cible précise).","Ouvre ChatGPT ou Claude. Applique R.O.C.K.S.T.A.R. : Rôle (consultant senior), Objectif (recommandation 1 page), Contexte (secteur, enjeu), Key info (budget, délai, contraintes), Style (professionnel, direct), Tâche (rédiger), Audience (direction marketing), Résultat (reco structurée en 4 parties).","Génère la recommandation. Relis : le document tient-il debout sans le brief original ?","Identifie les 3 faiblesses du résultat (générique, pas de chiffres, pas d'action concrète).","Itère : ajoute des contraintes, des chiffres, un calendrier. Relance.","Livrable : recommandation finale 1 page, prête à envoyer."],
+    tips:"Le premier jet ChatGPT est toujours trop générique. La valeur ajoutée commence à l'itération 2 : c'est là que tu injectes ton expertise métier.",
+    ressource:""},
+  {id:90,title:"R.O.C.K.S.T.A.R. — Brief de campagne marketing",section:"IA pour les pros",sub:"R.O.C.K.S.T.A.R. : cas business",consigne:"Rédiger un brief de campagne marketing complet à partir d'un objectif business en une phrase.",outils:["ChatGPT","Claude"],source:"IA pour les pros",niveau:"Débutant",profils:["Marketeurs"],isNew:true,objectif:"Un brief structuré génère des livrables 3x plus pertinents, humains ou IA.",hasIA:true,format:"",duree:"",placement:"",
+    etapes:["Objectif : « augmenter de 20 % les leads qualifiés sur le T3 ».","Applique R.O.C.K.S.T.A.R. avec le Rôle « directeur marketing digital ».","Le brief doit contenir : cible, canaux, messages clés, KPI, budget, calendrier.","Génère. Vérifie : le brief est-il actionnable tel quel pour un prestataire ?","Teste 2 versions : une sobre (corporate), une engagée (startup). Compare.","Livrable : brief de campagne 2 pages."],
+    tips:"Ajoute « Donne-moi le brief que je pourrais envoyer tel quel à mon agence » dans le prompt. Ça change le niveau d'exigence du résultat.",
+    ressource:""},
+  {id:91,title:"R.O.C.K.S.T.A.R. — Compte-rendu de réunion",section:"IA pour les pros",sub:"R.O.C.K.S.T.A.R. : cas business",consigne:"Transformer des notes de réunion brutes en compte-rendu structuré avec décisions et actions.",outils:["ChatGPT","Claude"],source:"IA pour les pros",niveau:"Débutant",profils:["Tous profils IA"],isNew:true,objectif:"Le CR est le livrable le plus fréquent. Automatiser sa structure, garder le jugement humain.",hasIA:true,format:"",duree:"",placement:"",
+    etapes:["Le formateur distribue des notes de réunion brutes (5 à 10 lignes, non structurées).","Applique R.O.C.K.S.T.A.R. : Rôle (assistant de direction), Objectif (CR professionnel), Tâche (structurer en Contexte / Décisions / Actions / Prochaine étape).","Génère le CR. Relis : les décisions sont-elles clairement identifiées ?","Vérifie les actions : chaque action a-t-elle un responsable et un délai ?","Teste un second format : version e-mail (5 lignes) vs version document (1 page). Lequel est plus adapté ?","Livrable : CR structuré prêt à envoyer."],
+    tips:"Le format e-mail court (décisions + actions + date prochaine réunion) remplace 90 % des CR formels. Gagne du temps, épargne les boîtes mail.",
+    ressource:""},
+  // E. LLM PRO — Recherche et veille IA
+  {id:92,title:"Veille concurrentielle — Synthèse en 15 min",section:"IA pour les pros",sub:"Recherche et veille IA",consigne:"Analyser 3 concurrents et produire une synthèse exploitable en réunion. 15 min chrono.",outils:["Perplexity","ChatGPT"],source:"IA pour les pros",niveau:"Débutant",profils:["Marketeurs","Consultants"],isNew:true,objectif:"La veille traditionnelle prend 2h. L'IA ramène ce temps à 15 min, à condition de poser les bonnes questions.",hasIA:true,format:"",duree:"",placement:"",
+    etapes:["Choisis 3 concurrents directs (ton secteur ou un secteur fictif fourni).","Avec Perplexity, lance 3 recherches ciblées : positionnement, dernière campagne, avis clients.","Copie les résultats dans ChatGPT. Demande une synthèse comparative en tableau (forces / faiblesses / opportunités).","Vérifie les informations : Perplexity cite ses sources. Clique, confirme.","Reformule la synthèse en 5 bullet points pour une réunion de 5 min.","Livrable : synthèse concurrentielle 1 page + tableau comparatif."],
+    tips:"Perplexity pour la collecte (il cite ses sources). ChatGPT pour la synthèse (il structure). Ne fais pas les deux avec le même outil.",
+    ressource:""},
+  {id:93,title:"Analyse de marché — Brief de cadrage",section:"IA pour les pros",sub:"Recherche et veille IA",consigne:"Produire un brief de cadrage marché à partir d'une idée de produit en une phrase.",outils:["Perplexity","ChatGPT","Claude"],source:"IA pour les pros",niveau:"Intermédiaire",profils:["Consultants","Marketeurs"],isNew:true,objectif:"L'IA ne remplace pas l'étude de marché. Elle accélère le cadrage initial.",hasIA:true,format:"",duree:"",placement:"",
+    etapes:["Idée de produit en une phrase (ex : « une app de coaching nutrition pour les 25-35 ans urbains »).","Avec Perplexity, recherche : taille du marché, acteurs existants, tendances, réglementation.","Avec ChatGPT, structure un brief de cadrage : marché, cible, concurrence, différenciation, risques.","Identifie les 3 hypothèses à valider (ce que l'IA ne peut pas confirmer : chiffres exacts, comportement client, pricing).","Rédige la section « Ce qu'il reste à valider » (enquête terrain, interviews, tests).","Livrable : brief de cadrage 2 pages."],
+    tips:"L'IA donne un bon cadrage de départ. Mais les chiffres de marché sont souvent approximatifs ou datés. Vérifie toujours les données quantitatives.",
+    ressource:""},
+  {id:94,title:"Résumé de document long",section:"IA pour les pros",sub:"Recherche et veille IA",consigne:"Résumer un document de 20+ pages en synthèse exécutive de 10 lignes.",outils:["ChatGPT","Claude"],source:"IA pour les pros",niveau:"Débutant",profils:["Tous profils IA"],isNew:true,objectif:"La synthèse n'est pas un raccourci. C'est un filtre. L'IA filtre, tu valides.",hasIA:true,format:"",duree:"",placement:"",
+    etapes:["Le formateur fournit un document long (rapport, article, livre blanc, 20+ pages).","Uploade le document dans ChatGPT ou Claude.","Prompt 1 : « Résume ce document en 10 lignes pour un directeur qui a 2 min. »","Prompt 2 : « Quels sont les 3 points qui remettent en cause nos pratiques actuelles ? »","Prompt 3 : « Quelles questions devrais-je poser après avoir lu ce document ? »","Compare les 3 résultats. Lequel est le plus utile ? Livrable : synthèse exécutive finale."],
+    tips:"Le prompt 3 (« quelles questions poser ») est le plus sous-estimé. Il révèle ce que tu aurais manqué en lecture rapide.",
+    ressource:""},
+  // E. LLM PRO — Rédaction et livrables
+  {id:95,title:"E-mail de relance — 3 versions, 1 choix",section:"IA pour les pros",sub:"Rédaction et livrables",consigne:"Rédiger 3 versions d'un e-mail de relance (doux, direct, urgent). Choisir et défendre.",outils:["ChatGPT","Claude"],source:"IA pour les pros",niveau:"Débutant",profils:["Tous profils IA"],isNew:true,objectif:"L'IA génère 3 angles en 2 min. Ton travail : choisir celui qui correspond à la relation.",hasIA:true,format:"",duree:"",placement:"",
+    etapes:["Situation : un prospect n'a pas répondu depuis 10 jours après un call de découverte.","Demande 3 versions à ChatGPT : 1) relance douce (valeur ajoutée), 2) relance directe (question fermée), 3) relance urgente (deadline).","Lis les 3 versions. Identifie le ton, la longueur, le CTA de chacune.","Choisis la version adaptée à la relation (1er contact, contact chaud, contact tiède).","Personnalise : ajoute une référence à la conversation précédente. L'IA ne connaît pas ton prospect.","Livrable : e-mail final prêt à envoyer."],
+    tips:"La relance qui fonctionne le mieux : courte (5 lignes max), une question fermée (« Est-ce toujours d'actualité ? »), pas d'excuses.",
+    ressource:""},
+  {id:96,title:"Proposition commerciale — Structure et rédaction",section:"IA pour les pros",sub:"Rédaction et livrables",consigne:"Structurer et rédiger une proposition commerciale à partir de notes de rendez-vous.",outils:["ChatGPT","Claude"],source:"IA pour les pros",niveau:"Intermédiaire",profils:["Consultants","Marketeurs"],isNew:true,objectif:"La propale est le document qui convertit. L'IA structure, tu apportes l'expertise et la relation.",hasIA:true,format:"",duree:"",placement:"",
+    etapes:["Le formateur fournit des notes de RDV client (5 lignes, non structurées).","Applique R.O.C.K.S.T.A.R. : Rôle (consultant commercial senior), Résultat (propale 3 pages : contexte, approche, livrables, planning, tarif).","Génère la structure. Vérifie : la propale répond-elle au besoin exprimé par le client ?","Itère sur la section « Approche » : elle doit refléter ta méthode, pas une méthode générique.","Ajoute un élément de différenciation (cas client similaire, méthodologie propriétaire).","Livrable : proposition commerciale 3 pages."],
+    tips:"La section que le client lit en premier : le tarif. La section qui le convainc : l'approche. Passe plus de temps sur l'approche que sur la mise en page.",
+    ressource:""},
+  {id:97,title:"Post LinkedIn — Méthode IALS",section:"IA pour les pros",sub:"Rédaction et livrables",consigne:"Rédiger un post LinkedIn professionnel avec la méthode R.O.C.K.S.T.A.R. adapté à la voix de l'auteur.",outils:["ChatGPT","Claude"],source:"IA pour les pros",niveau:"Débutant",profils:["Tous profils IA"],isNew:true,objectif:"L'IA rédige le squelette. Ton vécu, ton ton, tes exemples font la différence.",hasIA:true,format:"",duree:"",placement:"",
+    etapes:["Choisis un sujet sur lequel tu as une opinion ou une expérience récente.","Prompt R.O.C.K.S.T.A.R. : Rôle (expert LinkedIn), Style (phrases courtes, retours à la ligne fréquents, chiffres en accroche, voix active), Résultat (post 150 mots max).","Génère. Lis à voix haute. Le post sonne-t-il comme toi ou comme un robot ?","Identifie les phrases génériques. Remplace-les par ton vécu (un chiffre, un nom, une date).","Teste le hook (première ligne) : coupe le texte après la 1re ligne. As-tu envie de lire la suite ?","Livrable : post prêt à publier."],
+    tips:"Le test ultime : si tu retires ton nom et que 10 autres personnes auraient pu écrire ce post, il est trop générique. L'IA donne le squelette, ton vécu donne la chair.",
+    ressource:""},
+  {id:98,title:"Présentation client — Plan + slides",section:"IA pour les pros",sub:"Rédaction et livrables",consigne:"Structurer une présentation client de 10 slides à partir d'un objectif en une phrase.",outils:["ChatGPT","Claude"],source:"IA pour les pros",niveau:"Intermédiaire",profils:["Consultants","Marketeurs"],isNew:true,objectif:"L'IA structure la narration. Tu valides la logique et tu ajoutes les données.",hasIA:true,format:"",duree:"",placement:"",
+    etapes:["Objectif : « convaincre le comité de direction de lancer le projet X ».","Prompt : « Structure une présentation de 10 slides : slide 1 = accroche, slide 10 = next steps. Pour chaque slide : titre, message clé, type de contenu (texte, graphique, chiffre). »","Génère. Relis la séquence : la narration est-elle logique (problème → solution → preuve → action) ?","Identifie les slides faibles (génériques, sans données, sans tension). Enrichis-les.","Génère les textes de chaque slide (3 lignes max par slide).","Livrable : plan de 10 slides avec textes, prêt à mettre en forme."],
+    tips:"La slide la plus importante : la slide 2 (le problème). Si le problème n'est pas clair, la solution n'intéresse personne.",
+    ressource:""},
+  // E. LLM PRO — Analyse et données
+  {id:99,title:"Analyse de feedback client — Extraction de patterns",section:"IA pour les pros",sub:"Analyse et données",consigne:"Analyser 20 verbatims clients et extraire les 5 patterns principaux.",outils:["ChatGPT","Claude"],source:"IA pour les pros",niveau:"Intermédiaire",profils:["Marketeurs","Consultants"],isNew:true,objectif:"L'IA identifie les patterns en 30 secondes. Ton job : interpréter et prioriser.",hasIA:true,format:"",duree:"",placement:"",
+    etapes:["Le formateur fournit 20 verbatims clients (avis Google, retours NPS, mails de réclamation).","Uploade dans ChatGPT ou Claude. Prompt : « Analyse ces 20 retours clients. Identifie les 5 thèmes récurrents, avec le nombre de mentions par thème. »","Vérifie le classement : les thèmes sont-ils pertinents ? Un thème n'est-il pas un fourre-tout ?","Prompt 2 : « Pour chaque thème, donne un verbatim représentatif et une recommandation d'action. »","Priorise : quel thème traiter en premier ? Quel impact business ?","Livrable : matrice 5 thèmes + actions + priorité."],
+    tips:"20 verbatims c'est un échantillon. 200 c'est une tendance. L'IA fait la même chose sur 20 ou 200, mais toi tu ne lis pas 200 verbatims. C'est là que l'IA gagne.",
+    ressource:""},
+  {id:100,title:"Tableau comparatif — Benchmark structuré",section:"IA pour les pros",sub:"Analyse et données",consigne:"Construire un tableau comparatif de 5 solutions/outils à partir de critères métier.",outils:["Perplexity","ChatGPT"],source:"IA pour les pros",niveau:"Débutant",profils:["Tous profils IA"],isNew:true,objectif:"Le benchmark structuré remplace 2h de recherche manuelle. L'IA collecte, tu juges.",hasIA:true,format:"",duree:"",placement:"",
+    etapes:["Choisis un sujet de benchmark (5 outils CRM, 5 agences, 5 fournisseurs).","Définis 6 critères de comparaison pertinents pour ta décision.","Avec Perplexity, collecte les informations pour chaque solution sur chaque critère.","Avec ChatGPT, demande un tableau comparatif structuré (critères en lignes, solutions en colonnes).","Vérifie les informations. L'IA se trompe souvent sur les prix et les fonctionnalités récentes.","Ajoute ta colonne « Mon avis » : note de 1 à 5 basée sur ton expérience."],
+    tips:"L'IA est forte pour structurer. Elle est faible pour évaluer la qualité réelle d'un produit. Tes 5 min d'expérience valent plus que 50 pages de recherche IA.",
+    ressource:""},
+  {id:101,title:"Extraction de KPI — Rapport vers tableau de bord",section:"IA pour les pros",sub:"Analyse et données",consigne:"Extraire les KPI d'un rapport trimestriel et les organiser en tableau de bord.",outils:["ChatGPT","Claude"],source:"IA pour les pros",niveau:"Intermédiaire",profils:["Marketeurs","Consultants"],isNew:true,objectif:"L'IA ne calcule pas. Elle extrait, classe, structure. Toi tu interprètes.",hasIA:true,format:"",duree:"",placement:"",
+    etapes:["Le formateur fournit un rapport trimestriel (fictif ou réel, 10+ pages).","Uploade dans Claude ou ChatGPT. Prompt : « Extrais tous les KPI chiffrés de ce document. Pour chaque KPI : nom, valeur, période, tendance (hausse/baisse/stable). »","Vérifie l'extraction : l'IA a-t-elle raté des chiffres ? En a-t-elle inventé ?","Prompt 2 : « Organise ces KPI en 4 catégories : croissance, rentabilité, acquisition, satisfaction. »","Prompt 3 : « Quels KPI sont en alerte ? Lesquels sont en progression ? »","Livrable : tableau de bord structuré + 3 alertes identifiées."],
+    tips:"L'IA confond parfois les pourcentages de variation et les valeurs absolues. Vérifie toujours que « +15 % » n'est pas devenu « 15 % ».",
+    ressource:""},
+  // E. LLM PRO — Image pour non-créatifs
+  {id:102,title:"Visuel de présentation — Illustrer sans être graphiste",section:"IA pour les pros",sub:"Image pour non-créatifs",consigne:"Générer un visuel de qualité professionnelle pour une slide de présentation client.",outils:["ChatGPT","Midjourney"],source:"IA pour les pros",niveau:"Débutant",profils:["Tous profils IA"],isNew:true,objectif:"Un consultant n'est pas DA. Mais une bonne image vaut mieux qu'une banque d'images générique.",hasIA:true,format:"",duree:"",placement:"",
+    etapes:["Identifie le message de ta slide (ex : « transformation digitale du secteur bancaire »).","Avec ChatGPT image, génère un visuel conceptuel (pas une photo stock, un visuel qui illustre le concept).","Teste 3 styles : minimaliste corporate, métaphorique (iceberg, engrenages), photographique réaliste.","Choisis le style le plus adapté à ton audience (comité de direction = sobre, équipe projet = créatif).","Ajuste le format : 16:9 pour une slide, carré pour LinkedIn.","Livrable : 1 visuel HD intégré dans une slide."],
+    tips:"Le piège : générer une image « cool » qui ne dit rien. Un bon visuel de slide illustre le message, il ne décore pas.",
+    ressource:""},
+  {id:103,title:"Visuel LinkedIn — Image d'accroche pour un post",section:"IA pour les pros",sub:"Image pour non-créatifs",consigne:"Créer un visuel d'accroche qui arrête le scroll, sans compétence graphique.",outils:["ChatGPT","Midjourney"],source:"IA pour les pros",niveau:"Débutant",profils:["Tous profils IA"],isNew:true,objectif:"Sur LinkedIn, le visuel décide du clic. L'IA te donne un avantage sur les posts texte seul.",hasIA:true,format:"",duree:"",placement:"",
+    etapes:["Écris le hook de ton post LinkedIn (1re ligne).","Traduis le hook en concept visuel : quel objet, quelle métaphore, quelle scène illustre l'idée ?","Prompt ChatGPT image ou Midjourney : décris le concept + « clean composition, professional, minimal text space ».","Génère 4 variantes. Choisis celle qui fonctionne au format carré (1:1) dans un feed LinkedIn.","Vérifie : l'image est-elle lisible en miniature (la taille réelle dans le feed) ?","Livrable : visuel prêt à publier."],
+    tips:"Les images qui performent sur LinkedIn : contraste fort, sujet centré, pas de texte (ou très peu). La banque d'images génériques fait fuir, l'IA bien promptée intrigue.",
+    ressource:""},
+  {id:104,title:"Infographie rapide — Données en visuels",section:"IA pour les pros",sub:"Image pour non-créatifs",consigne:"Transformer 5 données chiffrées en infographie simple avec l'IA.",outils:["ChatGPT","Claude"],source:"IA pour les pros",niveau:"Débutant",profils:["Tous profils IA"],isNew:true,objectif:"Un chiffre seul est oublié. Un chiffre en visuel est retenu. L'IA fait le pont.",hasIA:true,format:"",duree:"",placement:"",
+    etapes:["Choisis 5 données chiffrées de ton activité (CA, taux de conversion, NPS, croissance, parts de marché).","Prompt Claude ou ChatGPT : « Génère un code HTML pour une infographie minimaliste avec ces 5 données. Style : fond sombre, chiffres grands, icônes simples. »","Ouvre le code dans un navigateur. Le visuel est-il lisible ? Professionnel ?","Itère sur les couleurs et la hiérarchie : le chiffre le plus important doit être le plus visible.","Exporte en screenshot ou en PDF.","Livrable : infographie 1 page."],
+    tips:"Claude et ChatGPT génèrent du HTML/CSS qui fonctionne dans un navigateur. Tu n'as pas besoin de coder. Tu copies, tu ouvres, tu screenshot.",
+    ressource:""},
+  // E. LLM PRO — Automatisation workflow
+  {id:105,title:"Template de prompt — Créer son kit réutilisable",section:"IA pour les pros",sub:"Automatisation workflow",consigne:"Créer 5 templates de prompts R.O.C.K.S.T.A.R. pour tes tâches récurrentes.",outils:["ChatGPT","Claude"],source:"IA pour les pros",niveau:"Débutant",profils:["Tous profils IA"],isNew:true,objectif:"Un bon prompt se réutilise 100 fois. Le créer une fois prend 10 min. L'itérer à chaque fois prend 5 min x 100.",hasIA:true,format:"",duree:"",placement:"",
+    etapes:["Liste tes 5 tâches les plus fréquentes (CR réunion, e-mail client, brief, reporting, post LinkedIn).","Pour chaque tâche, rédige un template R.O.C.K.S.T.A.R. avec des [variables] à remplir.","Teste chaque template avec un cas réel. Le résultat est-il immédiatement exploitable ?","Affine : ajoute des contraintes (longueur, format, ton), retire les instructions vagues.","Organise tes 5 templates dans un document ou un GPT personnalisé.","Livrable : kit de 5 templates prêts à l'emploi."],
+    tips:"Le signe qu'un template est bon : tu le copies, tu remplis 3 variables, tu obtiens un résultat publiable en 1 itération. Si tu itères 5 fois, le template est faible.",
+    ressource:""},
+  {id:106,title:"GPT personnalisé — Créer son assistant de projet",section:"IA pour les pros",sub:"Automatisation workflow",consigne:"Créer un Custom GPT (ou un Projet Claude) dédié à un projet ou un client récurrent.",outils:["ChatGPT","Claude"],source:"IA pour les pros",niveau:"Intermédiaire",profils:["Consultants","Marketeurs"],isNew:true,objectif:"Le GPT personnalisé est ton assistant permanent. Il connaît ton contexte, ton ton, tes contraintes.",hasIA:true,format:"",duree:"",placement:"",
+    etapes:["Choisis un projet ou un client récurrent.","Rédige les instructions du GPT : contexte du projet, ton de communication, formats de livrables, contraintes.","Uploade les documents de référence (brief, charte, historique).","Teste avec 5 demandes fréquentes : le GPT répond-il mieux qu'un ChatGPT générique ?","Affine les instructions : ajoute les erreurs à éviter, les formats obligatoires.","Livrable : GPT personnalisé fonctionnel + fiche d'instructions."],
+    tips:"Un GPT personnalisé avec 3 documents de référence et 10 lignes d'instructions bat un prompt générique à chaque fois. L'investissement de 20 min se rentabilise en 1 semaine.",
+    ressource:""},
+  {id:107,title:"Chaîne de prompts — Workflow multi-étapes",section:"IA pour les pros",sub:"Automatisation workflow",consigne:"Construire une chaîne de 4 prompts qui transforme une donnée brute en livrable fini.",outils:["ChatGPT","Claude"],source:"IA pour les pros",niveau:"Avancé",profils:["Consultants","Marketeurs"],isNew:true,objectif:"Un prompt ne suffit pas pour un livrable complexe. La chaîne de prompts est le workflow du professionnel IA.",hasIA:true,format:"",duree:"",placement:"",
+    etapes:["Choisis un workflow complet : ex. « notes de RDV → CR → e-mail de suivi → actions Trello ».","Rédige le prompt de l'étape 1 : transformer les notes brutes en CR structuré.","Le résultat de l'étape 1 devient l'input de l'étape 2 : extraire les actions du CR.","Étape 3 : rédiger l'e-mail de suivi à partir des actions.","Étape 4 : formater les actions en checklist avec responsable et deadline.","Teste la chaîne complète. Note où ça coince, où le résultat dérive, où tu dois intervenir."],
+    tips:"La chaîne de prompts est linéaire : chaque étape dépend de la précédente. Si l'étape 2 est mauvaise, l'étape 3 sera pire. Valide chaque étape avant de passer à la suivante.",
+    ressource:""},
+  {id:108,title:"Workflow complet — Du brief au livrable en 30 min",section:"IA pour les pros",sub:"Automatisation workflow",consigne:"Produire un livrable complet (rapport, propale, campagne) en 30 min chrono en utilisant un workflow IA structuré.",outils:["Perplexity","ChatGPT","Claude"],source:"IA pour les pros",niveau:"Intermédiaire",profils:["Tous profils IA"],isNew:true,objectif:"L'enjeu n'est pas de tout faire avec l'IA. C'est de savoir où l'IA accélère et où toi seul fais la différence.",hasIA:true,format:"",duree:"",placement:"",
+    etapes:["Le formateur distribue un brief client (fictif).","0-5 min : avec Perplexity, collecte les données et références nécessaires.","5-15 min : avec ChatGPT ou Claude, structure et rédige le livrable (R.O.C.K.S.T.A.R.).","15-25 min : relis, corrige, personnalise. Ajoute ton expertise, tes exemples, tes données.","25-30 min : mise en forme finale. Le livrable est-il envoyable tel quel ?","Livrable : document finalisé en 30 min. Présentation au groupe : chaque stagiaire montre son résultat et son workflow."],
+    tips:"Le ratio gagnant : 30 % de temps IA (collecte + rédaction), 70 % de temps humain (relecture + expertise + personnalisation). Si tu fais l'inverse, le résultat est générique.",
+    ressource:""},
+  // F. EXERCICES NOTION — Scénarios et projets longs
+  {id:109,title:"Scénario marque fictive — 3 thèmes au choix",section:"IA pour les pros",sub:"Scénarios ChatGPT",consigne:"Accompagner le lancement d'une marque fictive (bougies artisanales, bar à tisanes ou friperie éthique) en 7 étapes ChatGPT.",outils:["ChatGPT"],source:"Notion IALS",niveau:"Débutant",profils:["Tous profils IA"],isNew:true,objectif:"Parcourir 7 compétences ChatGPT fondamentales sur un cas concret : recherche, naming, correction, rédaction pro, jeu de rôle, synthèse, méthode.",hasIA:true,format:"Individuel ou binôme.",duree:"45 min",placement:"Premier atelier ChatGPT",
+    etapes:["Choisis ton thème : bougies artisanales (« La flamme de Camille »), bar à tisanes (« Infusions & Révolutions »), ou friperie éthique (« Seconde Chance »).","Étape 1 : pose une question de compréhension à ChatGPT (« Comment lancer une marque de [thème] ? »).","Étape 2 : demande 5 noms originaux + un slogan pour chaque.","Étape 3 : corrige un texte d'accroche volontairement maladroit (fourni dans l'exercice).","Étape 4 : rédige un mail de démarchage professionnel pour un partenaire cible.","Étape 5 : assigne un rôle d'expert branding à ChatGPT et demande des conseils de différenciation. Étape 6 : résume un article pour un post Instagram. Étape 7 : obtiens une méthode en 5 étapes de lancement sur les réseaux."],
+    tips:"Cet exercice est parfait pour les vrais débutants. Chaque étape active une compétence ChatGPT différente. Note celles où tu as eu besoin de reformuler le prompt.",
+    ressource:""},
+  {id:110,title:"Campagne Flash — Cause d'actualité",section:"Par compétence",sub:"Workflow complet",consigne:"Imaginer une mini-campagne de communication sur une problématique contemporaine en combinant Perplexity, ChatGPT et Midjourney.",outils:["Perplexity","ChatGPT","Midjourney"],source:"Notion IALS",niveau:"Intermédiaire",profils:["Tous profils"],isNew:true,objectif:"Enchaîner 3 outils en 45 min sur un sujet réel. Veille, brief, visuel.",hasIA:true,format:"Binôme.",duree:"45 min",placement:"Après la découverte des 3 outils",
+    etapes:["En binôme, choisis une cause d'actualité (pollution numérique, santé mentale des jeunes créatifs, IA et biais de genre…).","Avec Perplexity (10 min) : trouve 1 à 3 infos clés ou chiffres percutants. Ces éléments seront la base du message.","Avec ChatGPT (10 min) : formule un brief créatif (message principal, ton, cible, idée visuelle centrale). Demande un prompt Midjourney basé sur l'idée visuelle.","Avec Midjourney (15 min) : génère 1 à 2 visuels clés. Style assumé, visuel impactant, intention claire.","Micro-présentation croisée (10 min) : chaque binôme choisit un autre binôme et présente à deux voix. Pas de slides, juste le visuel à l'écran + pitch oral de 2 min max.","Discussion : quel binôme a la campagne la plus percutante ?"],
+    tips:"Le piège classique : passer 30 min sur Midjourney et bâcler le message. La campagne tient d'abord par son insight (l'info clé + le brief), pas par son visuel.",
+    ressource:""},
+  {id:111,title:"Roulette créative — Moodboard IA",section:"Avancé",sub:"Défis et gamification",consigne:"Créer un micro-moodboard visuel à partir d'un brief composé au hasard : 1 DA, 1 univers, 1 cible.",outils:["ChatGPT","Midjourney"],source:"Notion IALS",niveau:"Débutant",profils:["Tous profils"],isNew:true,objectif:"La contrainte aléatoire force la créativité. Le brief imposé sort de la zone de confort.",hasIA:true,format:"Groupe de 2 à 3.",duree:"30 min",placement:"Warm-up avant un exercice long",
+    etapes:["Tire au hasard 3 cartes : 1 style de DA (minimaliste, maximaliste, collage vintage, futuriste glitché…), 1 univers (soins capillaires, festival d'art, mobilier, café créatif…), 1 cible (ados, trentenaires créatifs, seniors digital nomads…).","Rédige un mini-brief de 5 lignes en combinant les 3 éléments. Tu peux t'aider de ChatGPT : « Rédige un brief créatif en combinant [style] + [univers] + [cible] ».","Génère 1 à 3 visuels dans Midjourney à partir du brief (15 min).","Présentation flash : chaque groupe lit son brief et montre 1 visuel. Justifie tes choix artistiques.","Vote collectif : quel groupe a le moodboard le plus cohérent ?","Les cartes gagnantes : le formateur révèle les combinaisons tirées. Discussion sur les contraintes créatives."],
+    tips:"Prépare les cartes à l'avance (8 styles x 8 univers x 8 cibles = 512 combinaisons possibles). Imprime-les ou utilise un randomizer en ligne.",
+    ressource:""},
+  {id:112,title:"Brocante — « Objets bavards »",section:"Par compétence",sub:"Workflow complet",consigne:"Donner une voix et une présence visuelle à un objet ancien oublié. Mini-campagne de revalorisation pour un « musée de la brocante poétique ».",outils:["ChatGPT","Midjourney","Photoshop"],source:"Notion IALS",niveau:"Intermédiaire",profils:["Illustrateurs","DA","Graphistes"],isNew:true,objectif:"Narration + personnification + DA complète autour d'un objet. Exercice de direction artistique intégral.",hasIA:true,format:"Individuel ou duo.",duree:"2h",placement:"Journée 2 ou session avancée",
+    etapes:["Avec ChatGPT (30 min) : demande 3 objets anciens insolites avec époque, propriétaire fictif, événement clé. Choisis ton préféré. Pousse la narration : personnalité, ressenti, devise, pire souvenir, rêve fou.","Avec Midjourney (45 min) : génère 2 visuels. 1) L'objet dans son environnement d'origine (miroir dans une chambre d'époque, machine à écrire dans un café). 2) Version stylisée/personnifiée (fauteuil avec des yeux, tourne-disque à moustache).","Pense au style visuel (vintage, kitsch, dramatique) et à l'ambiance lumière/couleurs.","Mise en page et DA (45 min) : compose une planche A3 ou un carrousel Instagram fictif. Titre accrocheur, histoire courte, visuels MJ, éléments graphiques brocante (typo, grain, textures, papiers vieillis).","Présentation au groupe : pitch de 2 min.","Feedback collectif : la narration sert-elle le visuel ou l'inverse ?"],
+    tips:"L'objet le plus banal (un dé à coudre, une cuillère tordue) donne souvent la meilleure histoire. L'intérêt vient de la narration, pas de la rareté de l'objet.",
+    ressource:""},
+  {id:113,title:"Cuisine — « Le Livre de Recettes qui n'existait pas »",section:"Par compétence",sub:"Workflow complet",consigne:"Créer un mini-livre de recettes visuelles pour un restaurant imaginaire. DA complète : texte, image, mise en page.",outils:["ChatGPT","Midjourney","Photoshop"],source:"Notion IALS",niveau:"Intermédiaire",profils:["Graphistes","DA","Illustrateurs"],isNew:true,objectif:"Univers graphique et narratif cohérent. Association texte + image + typo + mise en page façon DA d'édition.",hasIA:true,format:"Individuel ou duo.",duree:"2h",placement:"Journée 2 ou session avancée",
+    etapes:["Avec ChatGPT (30 min) : invente un restaurant imaginaire (nom, concept, chef fictif, 3 plats originaux avec titres évocateurs, ingrédients, procédure racontée comme une aventure).","Choisis un ton : conte, science-fiction, art déco, bouddhisme zen…","Avec Midjourney (45 min) : crée 1 visuel par plat (réaliste ou pictural) + 1 visuel d'ambiance (intérieur du restaurant ou portrait du chef).","Mise en page (45 min) : maquettise un livret A5 ou carré (InDesign, Canva, Figma). Couverture, pages recettes (1 visuel + texte + éléments graphiques), page d'ambiance.","Bonus : ajoute une note du chef, une anecdote absurde, des « trucs et astuces façon alchimiste ».","Livrable : mini-livre 4 à 6 pages, imprimable ou PDF."],
+    tips:"Variante pour les DA barré(e)s : des recettes non comestibles décrites sérieusement. « Tarte au silence », « Gaspacho de souvenirs d'enfance », « Pâte feuilletée à l'ennui du dimanche ».",
+    ressource:""},
+  {id:114,title:"Artiste digital Techno-House — Identité complète",section:"Par compétence",sub:"Workflow complet",consigne:"Créer l'univers visuel et narratif complet d'un artiste fictif de techno-house : bio, pochettes, branding.",outils:["ChatGPT","Midjourney","Photoshop"],source:"Notion IALS",niveau:"Intermédiaire",profils:["Graphistes","DA","Illustrateurs"],isNew:true,objectif:"Direction artistique complète autour d'un persona fictif. Du storytelling au branding visuel.",hasIA:true,format:"Individuel ou duo.",duree:"2h",placement:"Session DA avancée",
+    etapes:["Avec ChatGPT (30 min) : invente un artiste fictif. Nom de scène, mini-bio, style musical, influences, univers visuel, phrase manifeste.","Avec Midjourney (45 min) : 1) portrait symbolique ou flouté de l'artiste. 2) 2 pochettes (EP fondateur + single récent). 3) 1 à 2 images de moodboard (clips, visuels tournée, posts Instagram).","Branding et mise en page (30 min) : choisis une typo principale, une palette de couleurs, un élément graphique récurrent.","Réalise une planche A3 ou mini-PDF : nom, bio, pochettes, moodboard, citation, univers graphique.","Bonus : simulation de post Instagram, mockup de t-shirt, visuel de scène live.","Présentation au groupe : 3 min. Le groupe vote pour l'identité la plus cohérente."],
+    tips:"Joue avec la lumière, la matière (liquide, métal, bruit numérique). Pense comme un DA qui lance une image de marque, pas comme quelqu'un qui génère de jolies images.",
+    ressource:""},
+  {id:115,title:"Exploration IA & Image — 3 exercices créatifs",section:"Par compétence",sub:"Midjourney : avancé",consigne:"3 exercices MJ guidés : campagne parfum « Éclipse », capsule hôtel « Cocoon », identité visuelle slameuse. Prompt de base, paramètres, Edit, upscale.",outils:["Midjourney"],source:"Notion IALS",niveau:"Intermédiaire",profils:["Tous profils"],isNew:true,objectif:"Partir d'un prompt de base, itérer avec les paramètres MJ, maîtriser Edit (inpainting), upscaler le résultat final.",hasIA:true,format:"Individuel.",duree:"30 à 40 min par exercice",placement:"Après les fondamentaux MJ",
+    etapes:["Choisis 1 des 3 exercices. Exercice A (parfum Éclipse) : visuel signature lunaire, mystérieux, sans produit visible. Exercice B (capsule Cocoon) : intérieur hôtel de luxe, bois, courbes, lumière douce. Exercice C (slameuse Naïa) : visuel manifeste de tournée, urbain, intense.","Pars du prompt de base fourni. Modifie le sujet, ajoute un élément de décor ou un accessoire.","Teste les paramètres : --stylize (200, 500, 900), --chaos (0, 30, 60), --ar selon le support.","Sélectionne ta meilleure version. Applique Edit (inpainting) pour modifier un élément ciblé.","Upscale le résultat final.","Livrable : 1 prompt de base retravaillé + 2 à 3 versions testées + 1 visuel retouché + 1 image finale HD."],
+    tips:"L'exercice force à itérer de façon structurée : prompt → paramètres → edit → upscale. C'est le workflow MJ complet en miniature.",
+    ressource:""},
+  {id:116,title:"10 Prompts Crash Test — Comparatif multi-outils",section:"Par compétence",sub:"Midjourney : avancé",consigne:"10 prompts identiques testés sur Midjourney, ChatGPT image, Firefly, Seelab. Comparer les rendus par catégorie.",outils:["Midjourney","ChatGPT","Adobe Firefly"],source:"Notion IALS",niveau:"Intermédiaire",profils:["Tous profils"],isNew:true,objectif:"Identifier les forces et faiblesses de chaque outil par type de sujet. Construire son réflexe de choix d'outil.",hasIA:true,format:"Individuel.",duree:"1h à 1h30",placement:"Fin de formation image",
+    etapes:["10 catégories de prompts : 1) Photoréalisme humain, 2) Architecture immersive, 3) Surréalisme onirique, 4) Nature morte ultra-détaillée, 5) Scène d'action urbaine, 6) Mode éditorial, 7) Fantastique détaillé, 8) Objet technique / texture, 9) Animal macro, 10) Illustration vectorielle.","Pour chaque catégorie, lance le même prompt sur 2 à 3 outils différents.","Compare les résultats côte à côte. Note pour chaque outil : fidélité au prompt, qualité technique, style, exploitabilité pro.","Identifie : quel outil excelle sur quel type de sujet ?","Construis ton tableau de recommandation personnel : « Pour le photoréalisme → MJ. Pour le vectoriel → ChatGPT. »","Livrable : tableau comparatif 10 catégories x 3 outils + recommandation."],
+    tips:"Ce crash test révèle que chaque outil a sa spécialité. La bonne question n'est pas « quel est le meilleur outil ? » mais « quel outil pour quel brief ? ».",
+    ressource:""}
+];
+
+// Same color/section/tool config
+const sectionColors = {"Par métier":{border:"#D4A0A7",tag:"#D4A0A7"},"Par compétence":{border:"#A87CA0",tag:"#A87CA0"},"Avancé":{border:"#B56576",tag:"#B56576"},"Sans IA":{border:"#7A8B6F",tag:"#7A8B6F"},"IA pour les pros":{border:"#6B8CA8",tag:"#6B8CA8"}};
+const sectionIcons = {"Par métier":"👤","Par compétence":"🎯","Avancé":"🔥","Sans IA":"✋","IA pour les pros":"💼"};
+const allSections = ["Par métier","Par compétence","Avancé","Sans IA","IA pour les pros"];
+const allNiveaux = ["Débutant","Intermédiaire","Avancé"];
+const allTools = [...new Set(exercises.flatMap(e=>e.outils).filter(Boolean))].sort();
+let state = {search:"",sections:[],tools:[],niveau:"",newOnly:false,openCards:new Set(),filtersOpen:false};
+
+function openModal(id){document.getElementById(id).classList.add('open')}
+function closeModals(){document.querySelectorAll('.modal-overlay').forEach(m=>m.classList.remove('open'))}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModals()});
+
+// GLOSSARY DATA
+const glossary = [
+  {section:"C'est quoi l'IA ?", terms:[
+    {t:"Intelligence artificielle (IA)",d:"Une machine qui fait des tâches habituellement réservées aux humains : comprendre un texte, reconnaître une image, répondre à une question."},
+    {t:"IA générative",d:"Un type d'IA qui crée du contenu original : texte, image, vidéo, musique. Elle ne copie pas une base de données, elle fabrique quelque chose de nouveau.",ex:"ChatGPT, Midjourney, Claude, Sora."},
+    {t:"Modèle",d:"Le moteur invisible derrière un outil IA. C'est le programme qui a « appris » à produire des résultats.",ex:"GPT-4o est le modèle derrière ChatGPT. Claude est un modèle Anthropic."},
+    {t:"Entraînement",d:"La phase où le modèle apprend à partir de milliards de textes et d'images. C'est fait une seule fois par le fabricant, pas par toi."},
+    {t:"Hallucination",d:"Quand l'IA invente une information fausse en ayant l'air sûre d'elle. Ça arrive. Il faut toujours vérifier les faits importants."}
+  ]},
+  {section:"Comment on parle à l'IA ?", terms:[
+    {t:"Prompt",d:"La consigne que tu donnes à l'IA. Un texte, une phrase, une instruction. C'est ton brief."},
+    {t:"Itération",d:"Le fait de relancer l'IA en ajustant le prompt pour affiner le résultat. Comme les aller-retours avec un client."},
+    {t:"Contexte",d:"Les informations que tu donnes à l'IA pour qu'elle comprenne ta demande. Plus le contexte est précis, meilleur est le résultat."},
+    {t:"Rôle (dans le prompt)",d:"Donner un personnage à l'IA pour orienter sa réponse. « Tu es un directeur artistique packaging. »"},
+    {t:"Negative prompt",d:"Ce que tu ne veux PAS voir dans le résultat. Fonctionne surtout en image.",ex:"--no text, hands, watermark"},
+    {t:"Few-shot",d:"Donner 2 ou 3 exemples à l'IA avant de poser ta vraie question, pour qu'elle comprenne le format attendu."},
+    {t:"R.O.C.K.S.T.A.R.",d:"Méthode IALS pour structurer un brief texte. 8 lettres, 8 étapes : Rôle, Objectif, Contexte, Key info, Style, Tâche, Audience, Résultat."},
+    {t:"C.A.S.T.E.R.",d:"Méthode IALS pour structurer un prompt image. 6 lettres : Cible, Action, Style, Technique, Émotion, Rendu."}
+  ]},
+  {section:"Outils texte (LLM)", terms:[
+    {t:"LLM (Large Language Model)",d:"Un modèle de langage entraîné sur des milliards de textes. Il comprend et génère du texte en langage naturel.",ex:"GPT-4o, Claude, Gemini, Llama."},
+    {t:"ChatGPT",d:"L'outil conversationnel d'OpenAI. Tu poses une question, il répond. Tu peux aussi lui demander de générer des images."},
+    {t:"Claude",d:"L'outil d'Anthropic. Même principe que ChatGPT. Réputé pour la qualité de rédaction et le suivi d'instructions longues."},
+    {t:"Perplexity",d:"Un moteur de recherche dopé à l'IA. Il cherche sur le web et te fait une synthèse avec les sources."},
+    {t:"GPT (Custom GPT / Projet)",d:"Un ChatGPT personnalisé avec tes propres instructions et fichiers. Tu crées ton assistant sur mesure."},
+    {t:"Mémoire (dans les outils IA)",d:"La capacité de l'IA à retenir des informations d'une conversation à l'autre. Utile pour le suivi de projet."}
+  ]},
+  {section:"Image générative", terms:[
+    {t:"Midjourney",d:"Un outil de génération d'images via prompt texte. Fonctionne dans Discord ou sur son site web. Référence qualité en 2026."},
+    {t:"Stable Diffusion",d:"Un modèle d'image open source. Gratuit, installable sur ton ordi, mais demande des compétences techniques."},
+    {t:"Adobe Firefly",d:"Le modèle d'image d'Adobe, intégré à Photoshop et à la suite Creative Cloud. Entraîné sur des images libres de droits."},
+    {t:"Nano Banana",d:"Un outil de retouche IA rapide : correction, remplacement, extension d'image. Très efficace en complément de Midjourney."},
+    {t:"Remplissage génératif",d:"Sélectionner une zone d'image et demander à l'IA de la remplacer par autre chose. Natif dans Photoshop.",ex:"Sélectionner les chipolatas → prompt « grilled merguez » → le reste de l'image reste intact."},
+    {t:"Upscale",d:"Agrandir une image IA en augmentant sa résolution sans perdre en qualité. Nécessaire pour le print.",ex:"Magnific, Freepik Upscaler, Leonardo."},
+    {t:"Describe",d:"Fonction Midjourney qui analyse une image et propose des descriptions texte. Utile pour extraire le vocabulaire de style."},
+    {t:"Style Reference (--sref)",d:"Paramètre Midjourney qui copie le style visuel d'une image de référence sur ton nouveau prompt."},
+    {t:"Character Reference (--cref)",d:"Paramètre Midjourney qui maintient le visage d'un personnage d'une image à l'autre."},
+    {t:"Omni Reference (--omniref)",d:"Paramètre Midjourney qui maintient l'ensemble d'un sujet (visage + costume + morphologie) d'une image à l'autre."},
+    {t:"Seed (--seed)",d:"Un numéro qui fixe le point de départ aléatoire de la génération. Même seed + même prompt = résultat similaire."},
+    {t:"Tile (--tile)",d:"Paramètre Midjourney qui génère des motifs répétables sans jointure visible. Utile pour les textures."},
+    {t:"Blend",d:"Fonction Midjourney qui fusionne 2 à 5 images entre elles pour créer un visuel hybride."},
+    {t:"Vary (Subtle / Strong)",d:"Boutons Midjourney pour générer des variations d'une image. Subtle = ajustement fin. Strong = nouvelle direction."},
+    {t:"Ratio (--ar)",d:"Le format de l'image : --ar 1:1 (carré), --ar 16:9 (bannière), --ar 9:16 (story)."}
+  ]},
+  {section:"Vidéo IA", terms:[
+    {t:"Image-to-Video",d:"Prendre une image fixe et demander à l'IA de l'animer. La source reste, le mouvement est ajouté.",ex:"Runway, Pika, Veo 3, Firefly vidéo."},
+    {t:"Text-to-Video",d:"Générer une vidéo à partir d'un prompt texte uniquement. Résultats encore imprévisibles en 2026."},
+    {t:"Runway",d:"Outil de vidéo IA. Spécialisé dans l'animation d'images fixes. Mouvement fluide, bonne fidélité."},
+    {t:"Veo 3",d:"Le modèle vidéo de Google. Qualité croissante, intégré à l'écosystème Google."},
+    {t:"CapCut",d:"Application de montage vidéo gratuite. Utile pour assembler les clips IA, ajouter musique et transitions."}
+  ]},
+  {section:"Workflow et automatisation", terms:[
+    {t:"Workflow IA",d:"Un enchaînement d'étapes où l'IA intervient à certains moments. Collecte → rédaction → relecture → envoi. Tu restes aux commandes."},
+    {t:"Chaîne de prompts",d:"Plusieurs prompts enchaînés : le résultat du premier devient l'entrée du second. Comme une recette en plusieurs étapes."},
+    {t:"Custom GPT (GPT personnalisé)",d:"Un ChatGPT configuré avec tes propres instructions et documents. Il connaît ton contexte sans que tu le répètes à chaque conversation.",ex:"« Mon GPT de CR de réunion » avec le template, le format, la liste des participants."},
+    {t:"Projet (dans Claude)",d:"L'équivalent du Custom GPT chez Claude. Tu donnes des instructions persistantes et des fichiers de référence."},
+    {t:"Template de prompt",d:"Un prompt réutilisable avec des [variables] à remplir selon le cas. Tu le crées une fois, tu l'appliques 100 fois."},
+    {t:"Agent IA",d:"Un programme IA qui exécute plusieurs tâches de façon autonome (recherche, rédaction, action). Encore expérimental en 2026, mais en progression rapide."},
+    {t:"Automatisation",d:"Faire exécuter une tâche répétitive par l'IA sans intervention humaine à chaque étape. Fonctionne bien sur les tâches à format stable (CR, e-mails, reporting)."},
+    {t:"API",d:"Interface technique qui permet à un logiciel de parler à un autre. Tu n'as pas besoin de coder pour savoir que ça existe. C'est ce qui connecte l'IA à tes outils.",ex:"Zapier connecte ChatGPT à Gmail via une API. Pas de code requis."},
+    {t:"Température",d:"Un réglage qui contrôle la créativité de l'IA. Basse (0) = réponses factuelles, prévisibles. Haute (1) = réponses créatives, imprévisibles.",ex:"Pour un CR de réunion : température basse. Pour un brainstorm : température haute."},
+    {t:"Fenêtre de contexte",d:"La quantité de texte que l'IA peut « voir » en même temps. Plus la fenêtre est grande, plus tu peux lui donner de documents à analyser.",ex:"Claude peut traiter des documents de 200+ pages. ChatGPT standard est plus limité."},
+    {t:"Token",d:"L'unité de mesure du texte pour l'IA. Un mot ≈ 1 à 2 tokens. Un document de 10 pages ≈ 4 000 tokens. Tu n'as pas besoin de compter, mais ça explique les limites de longueur."}
+  ]},
+  {section:"Bons réflexes", terms:[
+    {t:"Droits d'auteur et IA",d:"Les images IA ne sont pas automatiquement libres de droits. Ne cite jamais un artiste vivant dans un prompt commercial. Ne reproduis pas un produit concurrent identifiable."},
+    {t:"Droit à l'image",d:"Un visage IA réaliste n'est pas un visage libéré de droits. En diffusion commerciale, mentionne que l'image est générée par IA."},
+    {t:"Données confidentielles",d:"Ne colle jamais de données clients, de mots de passe ou d'informations sensibles dans un prompt IA. Les données transitent par les serveurs du fournisseur."},
+    {t:"Biais",d:"Les modèles IA reproduisent les biais de leurs données d'entraînement. Vérifie la diversité et la représentativité de tes visuels."},
+    {t:"Vérification humaine",d:"L'IA produit, le professionnel valide. Chaque résultat doit être vérifié : faits, orthographe, cohérence visuelle, exploitabilité."}
+  ]}
+];
+
+function filterGlossary(){
+  const q=(document.getElementById('glossarySearch').value||'').toLowerCase().trim();
+  const container=document.getElementById('glossaryContent');
+  container.innerHTML='';
+  let total=0;
+  glossary.forEach(sec=>{
+    const matched=sec.terms.filter(t=>{
+      if(!q)return true;
+      const qN=q.replace(/s$/,''),qS=q.endsWith('s')?q:q+'s';
+      const v=[q,qN,qS];
+      return v.some(x=>t.t.toLowerCase().includes(x)||t.d.toLowerCase().includes(x)||(t.ex&&t.ex.toLowerCase().includes(x)));
+    });
+    if(matched.length===0)return;
+    total+=matched.length;
+    const div=document.createElement('div');div.className='glossary-section';
+    div.innerHTML='<div class="glossary-section-title">'+sec.section+'</div>'+matched.map(t=>'<div class="glossary-term"><div class="glossary-term-name">'+t.t+'</div><div class="glossary-term-def">'+t.d+'</div>'+(t.ex?'<div class="glossary-term-ex">'+t.ex+'</div>':'')+'</div>').join('');
+    container.appendChild(div);
+  });
+  if(total===0)container.innerHTML='<div class="glossary-empty">Aucun terme trouvé.</div>';
+}
+// Initialize glossary on first open
+const origOpen=openModal;
+openModal=function(id){origOpen(id);if(id==='modalGlossaire'&&!document.getElementById('glossaryContent').innerHTML)filterGlossary();};
+
+function init(){
+  const t=exercises.length,w=exercises.filter(e=>e.hasIA).length;
+  document.getElementById("headerCount").textContent=t+" exercices · "+w+" avec IA · "+(t-w)+" sans IA";
+  document.getElementById("searchInput").addEventListener("input",e=>{state.search=e.target.value;render()});
+  const sc=document.getElementById("sectionChips");
+  allSections.forEach(s=>{const b=document.createElement("button");b.className="chip";b.textContent=sectionIcons[s]+" "+s;b.dataset.section=s;b.style.borderColor=sectionColors[s].tag;b.style.color=sectionColors[s].tag;b.onclick=()=>{const i=state.sections.indexOf(s);i>=0?state.sections.splice(i,1):state.sections.push(s);render()};sc.appendChild(b)});
+  const nc=document.getElementById("niveauChips");
+  allNiveaux.forEach(n=>{const b=document.createElement("button");b.className="chip";b.textContent=n;b.dataset.niveau=n;b.onclick=()=>{state.niveau=state.niveau===n?"":n;render()};nc.appendChild(b)});
+  const tc=document.getElementById("toolChips");
+  allTools.forEach(t=>{const b=document.createElement("button");b.className="chip chip-tool";b.textContent=t;b.dataset.tool=t;b.onclick=()=>{const i=state.tools.indexOf(t);i>=0?state.tools.splice(i,1):state.tools.push(t);render()};tc.appendChild(b)});
+  render();
+}
+function toggleFilters(){state.filtersOpen=!state.filtersOpen;render()}
+function toggleNew(){state.newOnly=!state.newOnly;render()}
+function clearAll(){state.search="";state.sections=[];state.tools=[];state.niveau="";state.newOnly=false;document.getElementById("searchInput").value="";render()}
+function toggleCard(id){state.openCards.has(id)?state.openCards.delete(id):state.openCards.add(id);render()}
+function getFiltered(){
+  return exercises.filter(ex=>{
+    if(state.search){const q=state.search.toLowerCase().trim(),qN=q.replace(/s$/,""),qS=q.endsWith("s")?q:q+"s",v=[q,qN,qS];const fm=f=>{const fl=f.toLowerCase();return v.some(x=>fl.includes(x))};if(!(fm(ex.title)||fm(ex.consigne)||fm(ex.sub)||ex.outils.some(o=>fm(o))||fm(ex.objectif)||ex.profils.some(p=>fm(p))||fm(ex.section)))return false}
+    if(state.sections.length>0&&!state.sections.includes(ex.section))return false;
+    if(state.tools.length>0&&!state.tools.some(t=>ex.outils.includes(t)))return false;
+    if(state.niveau&&ex.niveau!==state.niveau)return false;
+    if(state.newOnly&&!ex.isNew)return false;
+    return true;
+  });
+}
+function render(){
+  const filtered=getFiltered(),ac=state.sections.length+state.tools.length+(state.niveau?1:0)+(state.newOnly?1:0);
+  const fb=document.getElementById("btnFilter");fb.className="btn-filter"+(state.filtersOpen?" active":"");
+  const badge=document.getElementById("filterBadge");badge.style.display=ac>0?"inline-flex":"none";badge.textContent=ac;
+  document.getElementById("filtersPanel").style.display=state.filtersOpen?"block":"none";
+  document.querySelectorAll("[data-section]").forEach(b=>{const s=b.dataset.section,a=state.sections.includes(s);b.style.background=a?sectionColors[s].tag:"#fff";b.style.color=a?"#fff":sectionColors[s].tag});
+  document.querySelectorAll("[data-niveau]").forEach(b=>{b.className="chip"+(state.niveau===b.dataset.niveau?" active":"")});
+  document.querySelectorAll("[data-tool]").forEach(b=>{b.className="chip chip-tool"+(state.tools.includes(b.dataset.tool)?" active":"")});
+  document.getElementById("btnNew").className="chip chip-new"+(state.newOnly?" active":"");
+  document.getElementById("btnClear").style.display=ac>0?"inline":"none";
+  document.getElementById("resultsCount").textContent=filtered.length+" exercice"+(filtered.length>1?"s":"")+" trouvé"+(filtered.length>1?"s":"")+(ac>0?" · "+ac+" filtre"+(ac>1?"s":"")+" actif"+(ac>1?"s":""):"");
+  const grouped={};filtered.forEach(ex=>{if(!grouped[ex.sub])grouped[ex.sub]={section:ex.section,items:[]};grouped[ex.sub].items.push(ex)});
+  const list=document.getElementById("exerciseList");list.innerHTML="";
+  if(filtered.length===0){list.innerHTML='<div class="empty"><div class="empty-icon">∅</div><p>Aucun exercice ne correspond à ces critères.</p><button class="btn-reset" onclick="clearAll()">Réinitialiser</button></div>';return}
+  Object.entries(grouped).forEach(([sub,{section,items}])=>{
+    const colors=sectionColors[section],group=document.createElement("div");group.className="group";
+    group.innerHTML='<div class="group-header" style="border-bottom:2px solid '+colors.border+'"><span class="group-icon">'+sectionIcons[section]+'</span><h2 class="group-title">'+sub+'</h2><span class="group-count">'+items.length+'</span></div>';
+    items.forEach(ex=>{
+      const isOpen=state.openCards.has(ex.id),card=document.createElement("div");card.className="card";card.style.borderLeftColor=colors.border;card.onclick=()=>toggleCard(ex.id);
+      let toolsHtml=ex.outils.map(o=>'<span class="tool-tag">'+o+'</span>').join("");
+      let tagsHtml='<span class="tag-sub" style="background:'+colors.tag+'">'+ex.sub+'</span>';
+      if(ex.niveau)tagsHtml+='<span class="tag-niveau">'+ex.niveau+'</span>';
+      if(!ex.hasIA)tagsHtml+='<span class="tag-sans-ia">SANS IA</span>';
+      // Steps
+      let stepsHtml='';
+      if(ex.etapes&&ex.etapes.length>0){
+        stepsHtml='<div class="detail-block"><div class="detail-label">Étapes de travail</div><ol class="steps-list">'+ex.etapes.map(s=>'<li>'+s+'</li>').join('')+'</ol></div>';
+      }
+      // Tips
+      let tipsHtml='';
+      if(ex.tips){tipsHtml='<div class="tip-box"><div class="tip-label">Tip autonomie</div><div class="tip-text">'+ex.tips+'</div></div>'}
+      // Objectif
+      let objHtml='';if(ex.objectif)objHtml='<div class="detail-block"><div class="detail-label">Objectif pédagogique</div><p class="detail-objectif">'+ex.objectif+'</p></div>';
+      // Meta
+      let metaHtml='';
+      if(ex.outils.length>0)metaHtml+='<div class="detail-meta-item"><div class="detail-label">Outils</div><div>'+toolsHtml+'</div></div>';
+      if(ex.source)metaHtml+='<div class="detail-meta-item"><div class="detail-label">Source</div><span>'+ex.source+'</span></div>';
+      if(ex.profils.length>0&&ex.profils[0]!=="Tous profils")metaHtml+='<div class="detail-meta-item"><div class="detail-label">Profils</div><span>'+ex.profils.join(", ")+'</span></div>';
+      let extraHtml='';
+      if(ex.format||ex.duree||ex.placement){extraHtml='<div class="detail-meta-extra">';if(ex.format)extraHtml+='<div class="detail-meta-item"><div class="detail-label">Format</div><span>'+ex.format+'</span></div>';if(ex.duree)extraHtml+='<div class="detail-meta-item"><div class="detail-label">Durée</div><span>'+ex.duree+'</span></div>';if(ex.placement)extraHtml+='<div class="detail-meta-item"><div class="detail-label">Placement</div><span>'+ex.placement+'</span></div>';extraHtml+='</div>'}
+      // Ressource link
+      let resHtml='';
+      if(DRIVE_ROOT){resHtml='<a class="btn-ressource" href="'+DRIVE_ROOT+'/'+String(ex.id).padStart(2,"0")+'" target="_blank" rel="noopener" onclick="event.stopPropagation()">📁 Télécharger les ressources</a>'}
+
+      card.innerHTML=
+        '<div class="card-head"><span class="card-num">'+String(ex.id).padStart(2,"0")+'</span><div class="card-main"><div class="card-title-row"><h3 class="card-title">'+ex.title+'</h3>'+(ex.isNew?'<span class="badge-new">NEW</span>':'')+'</div><div class="card-tags">'+tagsHtml+'</div></div><span class="card-chevron'+(isOpen?' open':'')+'">▾</span></div>'+
+        '<div class="card-detail'+(isOpen?' open':'')+'">'+
+        '<div class="detail-block"><div class="detail-label">Consigne</div><p class="detail-text">'+ex.consigne+'</p></div>'+
+        stepsHtml+objHtml+tipsHtml+
+        '<div class="detail-meta" style="margin-top:14px">'+metaHtml+'</div>'+extraHtml+resHtml+
+        '</div>';
+      group.appendChild(card)});
+    list.appendChild(group)});
+}
+document.addEventListener("DOMContentLoaded",init);
+</script>
+
+</div><!-- end appContent -->
+
+<script>
+// ============================
+// CODE D'ACCÈS
+// Pour changer le code : remplace la valeur ci-dessous.
+// ============================
+const ACCESS_CODE = "IALS2026";
+
+// Check sessionStorage on load
+if(sessionStorage.getItem('ials_access')==='granted'){
+  document.getElementById('gate').classList.add('hidden');
+  document.getElementById('appContent').style.display='block';
+}
+
+document.getElementById('gateInput').addEventListener('keydown',function(e){
+  if(e.key==='Enter')checkAccess();
+});
+
+function checkAccess(){
+  const input=document.getElementById('gateInput').value.trim();
+  if(input===ACCESS_CODE){
+    sessionStorage.setItem('ials_access','granted');
+    document.getElementById('gate').classList.add('hidden');
+    document.getElementById('appContent').style.display='block';
+  } else {
+    document.getElementById('gateError').textContent='Code incorrect.';
+    document.getElementById('gateInput').value='';
+    document.getElementById('gateInput').focus();
+  }
+}
+</script>
+</body>
+</html>
